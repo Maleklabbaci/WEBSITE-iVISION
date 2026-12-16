@@ -560,13 +560,13 @@
       setHtml(doc, '.pf-hero-art figcaption', 'استوديو iVISION الإبداعي · تصميم جرافيك وإنتاج Reels');
 
       setAllHtml(doc, '.pf-filter-tabs .pf-filter-btn', [
-        'عرض الكل (40)',
+        'عرض الكل (52)',
         'الهوية وسلسلة Eminora (7)',
         'تصاميم المنتجات والإعلانات (12)',
         'ملصقات رياضية (5)',
-        'فيديوهات وReels 9:16 (16)',
+        'فيديوهات وReels 9:16 (28)',
       ]);
-      setHtml(doc, '#pf-filter-status', '40 إبداعاً معروضاً');
+      setHtml(doc, '#pf-filter-status', '52 إبداعاً معروضاً');
 
       setHtml(doc, '#selection .pf-section-head .eyebrow', '01 / تصميم التواصل الاجتماعي والإخراج الجرافيكي');
       setHtml(doc, '#selection-title', 'تصاميم الشبكات، منشورات المنتجات والملصقات.');
@@ -776,6 +776,10 @@
                     <div class="iv-dropdown-link-top"><strong>صناعة المحتوى والاستوديو</strong><em>STUDIO</em></div>
                     <span>إخراج فني، فيديوهات Reels، تصوير ونصوص إعلانية</span>
                   </a>
+                  <a href="/one-offer.html" class="iv-dropdown-link">
+                    <div class="iv-dropdown-link-top"><strong>One Offer</strong><em>شهري</em></div>
+                    <span>باقة شهرية للمحتوى</span>
+                  </a>
                   <a href="/portfolio-social-media-algerie.html" class="iv-dropdown-link">
                     <div class="iv-dropdown-link-top"><strong>معرض أعمال التواصل الاجتماعي</strong><em>SOCIAL</em></div>
                     <span>صيغ النشر، التصاميم والفيديوهات القصيرة</span>
@@ -893,6 +897,10 @@
                   <a href="/creation-contenu-algerie.html" class="iv-dropdown-link">
                     <div class="iv-dropdown-link-top"><strong>Création de Contenu &amp; Studio</strong><em>STUDIO</em></div>
                     <span>Direction artistique, Reels, visuels de marque &amp; copywriting</span>
+                  </a>
+                  <a href="/one-offer.html" class="iv-dropdown-link">
+                    <div class="iv-dropdown-link-top"><strong>One Offer</strong><em>MENSUEL</em></div>
+                    <span>Une formule mensuelle de contenu</span>
                   </a>
                   <a href="/portfolio-social-media-algerie.html" class="iv-dropdown-link">
                     <div class="iv-dropdown-link-top"><strong>Portfolio Social Media</strong><em>SOCIAL</em></div>
@@ -1013,6 +1021,7 @@
             <div class="iv-mobile-sublist" hidden>
               <a href="/agence-marketing-digital-algerie.html" class="iv-mobile-sublink"><div class="iv-mobile-sublink-top"><strong>التسويق الرقمي 360°</strong><em>STRATÉGIE</em></div><small>استراتيجية الحضور والقنوات في الجزائر</small></a>
               <a href="/creation-contenu-algerie.html" class="iv-mobile-sublink"><div class="iv-mobile-sublink-top"><strong>صناعة المحتوى والاستوديو</strong><em>STUDIO</em></div><small>إخراج فني، Reels وتصاميم</small></a>
+              <a href="/one-offer.html" class="iv-mobile-sublink"><div class="iv-mobile-sublink-top"><strong>One Offer</strong><em>شهري</em></div><small>باقة شهرية للمحتوى</small></a>
               <a href="/publicite-meta-google-ads-algerie.html" class="iv-mobile-sublink"><div class="iv-mobile-sublink-top"><strong>إعلانات Meta &amp; Google Ads</strong><em>ADS</em></div><small>حملات ممولة وقياس التحويلات</small></a>
               <a href="/creation-site-web-algerie.html" class="iv-mobile-sublink"><div class="iv-mobile-sublink-top"><strong>إنشاء مواقع الويب</strong><em>SITES WEB</em></div><small>مواقع تعريفية ومتاجر إلكترونية</small></a>
               <a href="/choisir-seo-google-ads-meta-algerie.html" class="iv-mobile-sublink"><div class="iv-mobile-sublink-top"><strong>دليل SEO أو Ads</strong><em>GUIDE</em></div><small>مقارنة لاختيار القناة الأنسب</small></a>
@@ -1053,6 +1062,7 @@
             <div class="iv-mobile-sublist" hidden>
               <a href="/agence-marketing-digital-algerie.html" class="iv-mobile-sublink"><div class="iv-mobile-sublink-top"><strong>Marketing Digital 360°</strong><em>STRATÉGIE</em></div><small>Positionnement, plan multicanal &amp; suivi</small></a>
               <a href="/creation-contenu-algerie.html" class="iv-mobile-sublink"><div class="iv-mobile-sublink-top"><strong>Création de Contenu &amp; Studio</strong><em>STUDIO</em></div><small>Direction artistique, Reels &amp; visuels</small></a>
+              <a href="/one-offer.html" class="iv-mobile-sublink"><div class="iv-mobile-sublink-top"><strong>One Offer</strong><em>MENSUEL</em></div><small>Une formule mensuelle de contenu</small></a>
               <a href="/publicite-meta-google-ads-algerie.html" class="iv-mobile-sublink"><div class="iv-mobile-sublink-top"><strong>Publicité Meta &amp; Google Ads</strong><em>ADS</em></div><small>Campagnes sponsorisées &amp; génération de leads</small></a>
               <a href="/creation-site-web-algerie.html" class="iv-mobile-sublink"><div class="iv-mobile-sublink-top"><strong>Création de Sites Web</strong><em>SITES WEB</em></div><small>Sites vitrines, e-commerce &amp; refonte</small></a>
               <a href="/choisir-seo-google-ads-meta-algerie.html" class="iv-mobile-sublink"><div class="iv-mobile-sublink-top"><strong>Guide SEO vs Ads</strong><em>GUIDE</em></div><small>Comparatif pour choisir le bon levier</small></a>
@@ -1149,64 +1159,64 @@
       const link = document.createElement('link');
       link.id = 'iv-multi-arabic-fonts';
       link.rel = 'stylesheet';
-      link.href = 'https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Kufi+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap';
+      link.href = 'https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap';
       document.head.appendChild(link);
     }
     if (!document.getElementById('iv-dropdown-runtime-style')) {
       const style = document.createElement('style');
       style.id = 'iv-dropdown-runtime-style';
       style.textContent = `
-        .iv-nav > a, .iv-nav-trigger { color: var(--iv-muted, rgba(242,237,228,.62)); font-family: inherit; font-size: .58rem; font-weight: 600; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; white-space: nowrap; background: transparent; border: 0; padding: .4rem .15rem; cursor: pointer; display: inline-flex; align-items: center; gap: .28rem; }
-        .iv-nav > a:hover, .iv-nav-trigger:hover, .iv-nav-item.is-open .iv-nav-trigger { color: var(--iv-white, #f2ede4); }
+        .iv-nav > a, .iv-nav-trigger { color: var(--iv-muted, rgba(32,35,31,.62)); font-family: inherit; font-size: .58rem; font-weight: 600; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; white-space: nowrap; background: transparent; border: 0; padding: .4rem .15rem; cursor: pointer; display: inline-flex; align-items: center; gap: .28rem; }
+        .iv-nav > a:hover, .iv-nav-trigger:hover, .iv-nav-item.is-open .iv-nav-trigger { color: var(--iv-white, #fbfaf6); }
         .iv-caret { font-style: normal; font-size: .72rem; line-height: 1; display: inline-block; transition: transform .25s ease; transform: translateY(-.08rem); }
-        .iv-nav-item.is-open .iv-caret { transform: translateY(.05rem) rotate(180deg); color: #a69b8b; }
+        .iv-nav-item.is-open .iv-caret { transform: translateY(.05rem) rotate(180deg); color: #6d7039; }
         .iv-nav-item.has-dropdown { position: relative; display: inline-flex; align-items: center; }
-        .iv-dropdown { position: absolute; top: calc(100% + .85rem); left: 50%; transform: translateX(-50%) translateY(8px); opacity: 0; visibility: hidden; pointer-events: none; z-index: 140; background: #fbf8f2; color: #14120f; border: 1px solid rgba(20,18,15,.16); border-radius: 1.15rem; box-shadow: 0 24px 60px rgba(10,9,8,.24); padding: 1.35rem; transition: opacity .22s ease, transform .22s cubic-bezier(.23,1,.32,1), visibility .22s ease; }
+        .iv-dropdown { position: absolute; top: calc(100% + .85rem); left: 50%; transform: translateX(-50%) translateY(8px); opacity: 0; visibility: hidden; pointer-events: none; z-index: 140; background: #fffefa; color: #20231f; border: 1px solid rgba(32,35,31,.16); border-radius: 1.15rem; box-shadow: 0 24px 60px rgba(10,9,8,.24); padding: 1.35rem; transition: opacity .22s ease, transform .22s cubic-bezier(.23,1,.32,1), visibility .22s ease; }
         .iv-nav-item.is-open .iv-dropdown, .iv-nav-item.has-dropdown:hover .iv-dropdown { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(-50%) translateY(0); }
         .iv-dropdown::before { content: ''; position: absolute; top: -1rem; left: 0; right: 0; height: 1rem; }
         .iv-dropdown-mega { width: min(86vw, 58rem); left: 50%; transform: translateX(-52%) translateY(8px); }
         .iv-nav-item.is-open .iv-dropdown-mega, .iv-nav-item.has-dropdown:hover .iv-dropdown-mega { transform: translateX(-52%) translateY(0); }
         .iv-dropdown-list { width: min(86vw, 23rem); }
         .iv-mega-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
-        .iv-mega-col { display: flex; flex-direction: column; padding-right: .8rem; border-right: 1px solid rgba(20,18,15,.1); }
+        .iv-mega-col { display: flex; flex-direction: column; padding-right: .8rem; border-right: 1px solid rgba(32,35,31,.1); }
         .iv-mega-col:last-child { padding-right: 0; border-right: 0; }
-        .iv-mega-heading { display: block; padding-bottom: .6rem; margin-bottom: .65rem; border-bottom: 1px solid rgba(20,18,15,.1); color: #6f6559; font-size: .54rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+        .iv-mega-heading { display: block; padding-bottom: .6rem; margin-bottom: .65rem; border-bottom: 1px solid rgba(32,35,31,.1); color: #666a62; font-size: .54rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
         .iv-mega-list { display: flex; flex-direction: column; gap: .35rem; }
-        .iv-dropdown-link { display: block !important; padding: .5rem .65rem !important; border-radius: .6rem; border: 1px solid transparent; text-decoration: none !important; color: #14120f !important; text-transform: none !important; letter-spacing: 0 !important; white-space: normal !important; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
-        .iv-dropdown-link:hover { background: #f2ede4; border-color: rgba(20,18,15,.14); transform: translateY(-1px); }
+        .iv-dropdown-link { display: block !important; padding: .5rem .65rem !important; border-radius: .6rem; border: 1px solid transparent; text-decoration: none !important; color: #20231f !important; text-transform: none !important; letter-spacing: 0 !important; white-space: normal !important; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
+        .iv-dropdown-link:hover { background: #f3f1e9; border-color: rgba(32,35,31,.14); transform: translateY(-1px); }
         .iv-dropdown-link-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .12rem; }
-        .iv-dropdown-link-top strong { color: #14120f; font-family: 'Jost', 'Readex Pro', sans-serif; font-size: .8rem; font-weight: 600; letter-spacing: 0; line-height: 1.25; }
-        .iv-dropdown-link-top em { font-style: normal; padding: .14rem .42rem; border-radius: 999px; background: rgba(20,18,15,.07); color: #55504a; font-size: .44rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; flex-shrink: 0; }
-        .iv-dropdown-link > span { display: block; color: rgba(20,18,15,.62); font-size: .68rem; font-weight: 400; line-height: 1.35; }
+        .iv-dropdown-link-top strong { color: #20231f; font-family: 'Plus Jakarta Sans', 'Noto Kufi Arabic', sans-serif; font-size: .8rem; font-weight: 600; letter-spacing: 0; line-height: 1.25; }
+        .iv-dropdown-link-top em { font-style: normal; padding: .14rem .42rem; border-radius: 999px; background: rgba(32,35,31,.07); color: #666a62; font-size: .44rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; flex-shrink: 0; }
+        .iv-dropdown-link > span { display: block; color: rgba(32,35,31,.62); font-size: .68rem; font-weight: 400; line-height: 1.35; }
         .iv-mobile-backdrop { position: fixed; inset: 0; z-index: 130; background: rgba(14,13,11,.55); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .26s ease, visibility .26s ease; }
         .iv-mobile-backdrop.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
-        .iv-mobile-menu { position: fixed !important; top: 5.1rem !important; right: .85rem !important; left: .85rem !important; bottom: auto !important; z-index: 135 !important; max-height: calc(100svh - 6rem) !important; padding: 1rem 1.05rem 1.15rem !important; border-radius: 1.15rem !important; background: #fbf8f2 !important; box-shadow: 0 24px 60px rgba(10,9,8,.34) !important; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+        .iv-mobile-menu { position: fixed !important; top: 5.1rem !important; right: .85rem !important; left: .85rem !important; bottom: auto !important; z-index: 135 !important; max-height: calc(100svh - 6rem) !important; padding: 1rem 1.05rem 1.15rem !important; border-radius: 1.15rem !important; background: #fffefa !important; box-shadow: 0 24px 60px rgba(10,9,8,.34) !important; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
         @media (max-width: 650px) {
           .iv-mobile-menu { top: 4.8rem !important; right: .75rem !important; left: .75rem !important; max-height: calc(100svh - 5.6rem) !important; padding: .95rem 1rem 1.1rem !important; }
         }
         .iv-mobile-lang { margin-bottom: .75rem !important; padding-bottom: .75rem !important; }
         .iv-mobile-lang .iv-lang-btn { padding: .48rem .75rem !important; font-size: .7rem !important; }
         .iv-mobile-menu nav { display: flex !important; flex-direction: column !important; gap: .12rem !important; }
-        .iv-mobile-row, .iv-mobile-menu nav > a:not(.iv-mobile-cta):not(.iv-mobile-cta-btn) { width: 100% !important; display: flex !important; align-items: center !important; justify-content: space-between !important; padding: .66rem .35rem !important; border: 0 !important; border-bottom: 1px solid rgba(20,18,15,.1) !important; background: transparent !important; color: #14120f !important; font-family: 'Jost', 'Readex Pro', sans-serif !important; font-size: .82rem !important; font-weight: 600 !important; letter-spacing: .06em !important; line-height: 1.3 !important; text-transform: uppercase !important; text-decoration: none !important; cursor: pointer !important; box-sizing: border-box !important; }
-        .iv-mobile-group.is-open .iv-mobile-accordion-btn .iv-caret { transform: rotate(180deg); color: #a69b8b; }
-        .iv-mobile-sublist { display: flex; flex-direction: column; gap: .28rem; margin-left: .2rem; padding: .35rem 0 .6rem .6rem; border-left: 2px solid #a69b8b; border-bottom: 1px solid rgba(20,18,15,.1); animation: iv-sublist-in .22s cubic-bezier(.23,1,.32,1) both; }
-        [dir="rtl"] .iv-mobile-sublist { margin-left: 0; margin-right: .2rem; padding: .35rem .6rem .6rem 0; border-left: 0; border-right: 2px solid #a69b8b; }
+        .iv-mobile-row, .iv-mobile-menu nav > a:not(.iv-mobile-cta):not(.iv-mobile-cta-btn) { width: 100% !important; display: flex !important; align-items: center !important; justify-content: space-between !important; padding: .66rem .35rem !important; border: 0 !important; border-bottom: 1px solid rgba(32,35,31,.1) !important; background: transparent !important; color: #20231f !important; font-family: 'Plus Jakarta Sans', 'Noto Kufi Arabic', sans-serif !important; font-size: .82rem !important; font-weight: 600 !important; letter-spacing: .06em !important; line-height: 1.3 !important; text-transform: uppercase !important; text-decoration: none !important; cursor: pointer !important; box-sizing: border-box !important; }
+        .iv-mobile-group.is-open .iv-mobile-accordion-btn .iv-caret { transform: rotate(180deg); color: #6d7039; }
+        .iv-mobile-sublist { display: flex; flex-direction: column; gap: .28rem; margin-left: .2rem; padding: .35rem 0 .6rem .6rem; border-left: 2px solid #6d7039; border-bottom: 1px solid rgba(32,35,31,.1); animation: iv-sublist-in .22s cubic-bezier(.23,1,.32,1) both; }
+        [dir="rtl"] .iv-mobile-sublist { margin-left: 0; margin-right: .2rem; padding: .35rem .6rem .6rem 0; border-left: 0; border-right: 2px solid #6d7039; }
         @keyframes iv-sublist-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
-        .iv-mobile-sublink { display: block !important; padding: .5rem .65rem !important; border-radius: .6rem !important; background: #f2ede4 !important; color: #14120f !important; text-decoration: none !important; text-transform: none !important; font-family: 'Jost', 'Tajawal', sans-serif !important; border: 1px solid rgba(20,18,15,.08) !important; }
+        .iv-mobile-sublink { display: block !important; padding: .5rem .65rem !important; border-radius: .6rem !important; background: #fbfaf6 !important; color: #20231f !important; text-decoration: none !important; text-transform: none !important; font-family: 'Plus Jakarta Sans', 'Noto Kufi Arabic', sans-serif !important; border: 1px solid rgba(32,35,31,.08) !important; }
         .iv-mobile-sublink-top { display: flex; align-items: center; justify-content: space-between; gap: .4rem; margin-bottom: .1rem; }
-        .iv-mobile-sublink-top strong { font-family: 'Jost', 'Readex Pro', sans-serif !important; font-size: .8rem !important; font-weight: 600 !important; color: #14120f !important; line-height: 1.22 !important; }
-        .iv-mobile-sublink-top em { font-style: normal; padding: .12rem .4rem; border-radius: 999px; background: rgba(20,18,15,.08); color: #55504a; font-size: .45rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-        .iv-mobile-sublink small { display: block; font-size: .7rem !important; color: rgba(20,18,15,.65); line-height: 1.3; font-weight: 400; }
-        .iv-mobile-cta-btn, .iv-mobile-menu nav a.iv-mobile-cta { width: 100% !important; margin-top: .7rem !important; padding: .82rem 1rem !important; border: 0 !important; border-radius: 999px !important; background: #14120f !important; color: #f2ede4 !important; font-family: 'Jost', 'Readex Pro', sans-serif !important; font-size: .72rem !important; font-weight: 700 !important; letter-spacing: .1em !important; text-transform: uppercase !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: .45rem !important; text-decoration: none !important; box-sizing: border-box !important; }
+        .iv-mobile-sublink-top strong { font-family: 'Plus Jakarta Sans', 'Noto Kufi Arabic', sans-serif !important; font-size: .8rem !important; font-weight: 600 !important; color: #20231f !important; line-height: 1.22 !important; }
+        .iv-mobile-sublink-top em { font-style: normal; padding: .12rem .4rem; border-radius: 999px; background: rgba(32,35,31,.08); color: #666a62; font-size: .45rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+        .iv-mobile-sublink small { display: block; font-size: .7rem !important; color: rgba(32,35,31,.65); line-height: 1.3; font-weight: 400; }
+        .iv-mobile-cta-btn, .iv-mobile-menu nav a.iv-mobile-cta { width: 100% !important; margin-top: .7rem !important; padding: .82rem 1rem !important; border: 0 !important; border-radius: 999px !important; background: #6d7039 !important; color: #fffefa !important; font-family: 'Plus Jakarta Sans', 'Noto Kufi Arabic', sans-serif !important; font-size: .72rem !important; font-weight: 700 !important; letter-spacing: .1em !important; text-transform: uppercase !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: .45rem !important; text-decoration: none !important; box-sizing: border-box !important; }
         .seo-reveal { opacity: 0; transform: translateY(18px); transition: opacity .58s cubic-bezier(.23,1,.32,1), transform .58s cubic-bezier(.23,1,.32,1); }
         .seo-reveal.is-visible { opacity: 1; transform: translateY(0); }
-        [dir="rtl"] .iv-mega-col { padding-right: 0; padding-left: .8rem; border-right: 0; border-left: 1px solid rgba(20,18,15,.1); }
+        [dir="rtl"] .iv-mega-col { padding-right: 0; padding-left: .8rem; border-right: 0; border-left: 1px solid rgba(32,35,31,.1); }
         [dir="rtl"] .iv-mega-col:last-child { padding-left: 0; border-left: 0; }
         [dir="rtl"] .iv-dropdown-link { text-align: right; }
-        html[lang^="ar"] body, [dir="rtl"] body, [dir="rtl"] p, [dir="rtl"] li { font-family: 'Tajawal', 'IBM Plex Sans Arabic', sans-serif !important; }
-        html[lang^="ar"] h1, html[lang^="ar"] h2, [dir="rtl"] h1, [dir="rtl"] h2 { font-family: 'Noto Kufi Arabic', 'Cairo', sans-serif !important; font-weight: 700 !important; }
-        html[lang^="ar"] h1 em, html[lang^="ar"] h2 em, [dir="rtl"] h1 em, [dir="rtl"] h2 em { font-family: 'Amiri', serif !important; font-style: italic !important; font-weight: 700 !important; }
-        html[lang^="ar"] h3, html[lang^="ar"] .iv-header, html[lang^="ar"] .eyebrow, html[lang^="ar"] .btn, [dir="rtl"] h3, [dir="rtl"] .iv-header, [dir="rtl"] .eyebrow, [dir="rtl"] .btn { font-family: 'Readex Pro', 'Cairo', sans-serif !important; }
+        html[lang^="ar"] body, [dir="rtl"] body, [dir="rtl"] p, [dir="rtl"] li { font-family: 'Noto Kufi Arabic', sans-serif !important; }
+        html[lang^="ar"] h1, html[lang^="ar"] h2, [dir="rtl"] h1, [dir="rtl"] h2 { font-family: 'Noto Kufi Arabic', sans-serif !important; font-weight: 700 !important; }
+        html[lang^="ar"] h1 em, html[lang^="ar"] h2 em, [dir="rtl"] h1 em, [dir="rtl"] h2 em { font-family: 'Noto Kufi Arabic', sans-serif !important; font-style: italic !important; font-weight: 700 !important; }
+        html[lang^="ar"] h3, html[lang^="ar"] .iv-header, html[lang^="ar"] .eyebrow, html[lang^="ar"] .btn, [dir="rtl"] h3, [dir="rtl"] .iv-header, [dir="rtl"] .eyebrow, [dir="rtl"] .btn { font-family: 'Noto Kufi Arabic', sans-serif !important; }
       `;
       document.head.appendChild(style);
     }

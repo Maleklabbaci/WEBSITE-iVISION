@@ -1,49 +1,69 @@
 import React, { useEffect, useRef, useState } from 'react';
+import type { Language } from '../lib/translations';
+import { featuredWebProjects } from '../data/featured-projects';
 
-interface AboutVisualProps { language: 'fr' | 'en' | 'ar' }
+interface AboutVisualProps { language: Language }
 
-const copy = {
+type FeatureCopy = { title: string; body: string; label: string; alt: string };
+
+const copy: Record<Language, {
+  eyebrow: string;
+  kicker: string;
+  title: string;
+  body: string;
+  teamAlt: string;
+  teamLabel: string;
+  projectCount: string;
+  projectCountLabel: string;
+  focusLabel: string;
+  cards: [FeatureCopy, FeatureCopy];
+}> = {
   fr: {
-    eyebrow: 'À PROPOS',
-    kicker: 'DIGITAL / CULTURE / GROWTH',
+    eyebrow: 'POURQUOI IVISION ?',
+    kicker: 'STRATÉGIE / CRÉATION / CROISSANCE',
     title: 'On relie les idées à vos objectifs.',
-    body: 'iVISION construit des parcours digitaux clairs : une idée forte, une image juste et des actions dont on peut suivre les effets.',
-    principles: ['Une direction qui se remarque.', 'Un contenu qui donne confiance.', 'Une expérience qui facilite le contact.'],
-    link: 'Voir nos réalisations',
-    trustKicker: 'SELECTED WEB WORK',
-    trust: 'DES PROJETS WEB À EXPLORER',
-    mosaic: [['E-COMMERCE', 'DIRECTION'], ['CONTENT', 'CAMPAIGNS'], ['GROWTH', 'SYSTEMS']],
+    body: 'Une idée forte, une image juste et des actions dont on peut suivre les effets : chaque projet commence par une direction claire.',
+    teamAlt: 'L’équipe iVISION échange autour d’un projet créatif.',
+    teamLabel: 'LE COLLECTIF iVISION',
+    projectCount: String(featuredWebProjects.length).padStart(2, '0'),
+    projectCountLabel: 'projets web à découvrir',
+    focusLabel: 'Stratégie, contenu & expérience web',
+    cards: [
+      { title: 'Une marque qui se remarque.', body: 'Nous clarifions votre positionnement et créons une identité cohérente, reconnaissable et fidèle à votre activité.', label: 'BOUTIQUE EN LIGNE', alt: 'Mise en scène de création e-commerce.' },
+      { title: 'Un digital pensé pour avancer.', body: 'Des contenus utiles et des parcours simples pour guider votre audience de la découverte jusqu’au contact.', label: 'CRÉATION DE CONTENU', alt: 'Mise en scène d’un projet de création de contenu.' },
+    ],
   },
   en: {
-    eyebrow: 'ABOUT',
-    kicker: 'DIGITAL / CULTURE / GROWTH',
+    eyebrow: 'WHY IVISION?',
+    kicker: 'STRATEGY / CREATIVE / GROWTH',
     title: 'We connect ideas to your goals.',
-    body: 'iVISION builds clear digital journeys: a strong idea, a precise image and actions you can track.',
-    principles: ['A direction people notice.', 'Content that earns trust.', 'An experience that makes contact easier.'],
-    link: 'See our work',
-    trustKicker: 'SELECTED WEB WORK',
-    trust: 'EXPLORE WEB PROJECTS',
-    mosaic: [['E-COMMERCE', 'DIRECTION'], ['CONTENT', 'CAMPAIGNS'], ['GROWTH', 'SYSTEMS']],
+    body: 'A strong idea, a distinctive image and work you can track: every project starts with a clear direction.',
+    teamAlt: 'The iVISION team discusses a creative project.',
+    teamLabel: 'THE IVISION TEAM',
+    projectCount: String(featuredWebProjects.length).padStart(2, '0'),
+    projectCountLabel: 'web projects to explore',
+    focusLabel: 'Strategy, content & web experiences',
+    cards: [
+      { title: 'A brand people remember.', body: 'We clarify your positioning and shape a coherent identity that feels recognisable and true to your business.', label: 'E-COMMERCE', alt: 'A creative e-commerce concept.' },
+      { title: 'Digital built to move you forward.', body: 'Useful content and simple journeys help guide your audience from discovery to a meaningful conversation.', label: 'CONTENT CREATION', alt: 'A content creation concept.' },
+    ],
   },
   ar: {
-    eyebrow: 'من نحن',
-    kicker: 'رقمي / ثقافة / نمو',
+    eyebrow: 'لماذا IVISION؟',
+    kicker: 'استراتيجية / إبداع / نمو',
     title: 'نربط الأفكار بأهدافك.',
-    body: 'نبني مسارات رقمية واضحة: فكرة قوية، صورة دقيقة وخطوات يمكن قياس أثرها.',
-    principles: ['اتجاه يلفت الانتباه.', 'محتوى يبني الثقة.', 'تجربة تسهل التواصل.'],
-    link: 'اكتشف أعمالنا',
-    trustKicker: 'أعمال ويب مختارة',
-    trust: 'مشاريع ويب لاستكشافها',
-    mosaic: [['إدارة المتاجر', 'الإلكترونية'], ['حملات', 'المحتوى'], ['أنظمة', 'النمو']],
+    body: 'فكرة قوية وصورة مميزة وخطوات يمكن متابعة أثرها: يبدأ كل مشروع باتجاه واضح.',
+    teamAlt: 'يتبادل فريق iVISION الأفكار حول مشروع إبداعي.',
+    teamLabel: 'فريق IVISION',
+    projectCount: String(featuredWebProjects.length).padStart(2, '0'),
+    projectCountLabel: 'مشاريع ويب لاكتشافها',
+    focusLabel: 'استراتيجية ومحتوى وتجارب ويب',
+    cards: [
+      { title: 'علامة تجارية تلفت الانتباه.', body: 'نوضح مكانة علامتك ونبني هوية متناسقة ومميزة تعبر عن نشاطك.', label: 'متجر إلكتروني', alt: 'تصور إبداعي للتجارة الإلكترونية.' },
+      { title: 'حلول رقمية تدفعك إلى الأمام.', body: 'يساعد المحتوى المفيد والمسار البسيط جمهورك على الانتقال من الاكتشاف إلى التواصل.', label: 'صناعة المحتوى', alt: 'تصور لمشروع صناعة محتوى.' },
+    ],
   },
 };
-
-const webProjects = [
-  { name: 'DC16 X WYN', website: 'https://dc16.shop/' },
-  { name: 'MOVESMART', website: 'https://movesmart-ecru.vercel.app/' },
-  { name: 'FIDALI', website: 'https://fidali.vercel.app/' },
-  { name: 'WHITE AURA', website: 'https://white-aura.vercel.app/' },
-];
 
 const AboutVisual: React.FC<AboutVisualProps> = ({ language }) => {
   const t = copy[language];
@@ -51,49 +71,69 @@ const AboutVisual: React.FC<AboutVisualProps> = ({ language }) => {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) setVisible(true); }, { threshold: 0.15 });
-    if (ref.current) observer.observe(ref.current);
+    const node = ref.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setVisible(true);
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.12 });
+    observer.observe(node);
     return () => observer.disconnect();
   }, []);
 
   return (
     <section ref={ref} id="about" className={`iv-about ${visible ? 'is-visible' : ''}`} dir={language === 'ar' ? 'rtl' : 'ltr'}>
-      <div className="iv-section-topline"><span>{t.eyebrow}</span></div>
-      <div className="iv-about-grid">
-        <div className="iv-about-lead">
+      <figure className="iv-about-showcase">
+        <img
+          src="/images/ivision-hero-team.webp"
+          alt={t.teamAlt}
+          width={1200}
+          height={800}
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption className="iv-about-showcase-credit">{t.teamLabel}</figcaption>
+        <div className="iv-about-insight-card">
+          <span>{t.kicker}</span>
+          <strong data-count={featuredWebProjects.length}>{t.projectCount}</strong>
+          <p>{t.projectCountLabel}</p>
+          <small>{t.focusLabel}</small>
+        </div>
+      </figure>
+
+      <div className="iv-about-story">
+        <header className="iv-about-story-heading iv-reveal">
+          <span className="iv-section-pill"><i aria-hidden="true" />{t.eyebrow}</span>
           <span className="iv-label">{t.kicker}</span>
-          <h2>
-            {language === 'fr' ? (
-              <>
-                On relie les idées à <em>vos objectifs.</em>
-              </>
-            ) : language === 'en' ? (
-              <>
-                We connect ideas to <em>your goals.</em>
-              </>
-            ) : (
-              t.title
-            )}
-          </h2>
+          <h2>{t.title}</h2>
           <p>{t.body}</p>
-          <a className="iv-arrow-link" href="#etudes-de-cas">
-            <span>{t.link}</span>
-            <b aria-hidden="true">↗</b>
-          </a>
+        </header>
+
+        <div className="iv-about-feature-grid">
+          {t.cards.map((card, index) => (
+            <article className="iv-about-feature-card" key={card.title}>
+              <div className="iv-about-feature-copy">
+                <span className="iv-about-feature-index">0{index + 1}</span>
+                <h3>{card.title}</h3>
+                <p>{card.body}</p>
+              </div>
+              <figure className="iv-about-feature-visual">
+                <img
+                  src={index === 0 ? '/images/proposal-ecommerce.webp' : '/images/proposal-content.webp'}
+                  alt={card.alt}
+                  width={1024}
+                  height={1536}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>{card.label}</figcaption>
+              </figure>
+            </article>
+          ))}
         </div>
-        <div className="iv-about-side"><ol>{t.principles.map((principle) => <li key={principle}><p>{principle}</p></li>)}</ol></div>
       </div>
-      <div className="iv-about-trust">
-        <div className="iv-about-trust-heading"><span className="iv-label">{t.trustKicker}</span><h3>{t.trust}<b aria-hidden="true">↗</b></h3></div>
-        <div className="iv-trust-logo-window" dir="ltr" aria-label="Liens vers les projets web présentés par iVISION">
-          <div className="iv-trust-logo-track">
-            {[0, 1].map((set) => <div className="iv-trust-logo-set" key={set} aria-hidden={set === 1}>
-              {webProjects.map((project) => <a key={`${set}-${project.name}`} href={project.website} target="_blank" rel="noopener noreferrer" className="iv-trust-logo" tabIndex={set === 1 ? -1 : undefined}>{project.name}<span aria-hidden="true">↗</span></a>)}
-            </div>)}
-          </div>
-        </div>
-      </div>
-      <div className="iv-about-mosaic" aria-label="Visuels de stratégie digitale"><figure className="iv-about-mosaic-small iv-reveal-img"><img src="/images/proposal-ecommerce.webp" alt="Illustration d'une mise en scène de produits e-commerce" width={1024} height={1536} loading="lazy" decoding="async" /><figcaption>{t.mosaic[0][0]}<br />{t.mosaic[0][1]}</figcaption></figure><figure className="iv-about-mosaic-large iv-reveal-img" style={{ "--reveal-delay": "0.12s" } as React.CSSProperties}><img src="/images/proposal-content.webp" alt="Illustration d'un studio de création de contenu" width={1023} height={1537} loading="lazy" decoding="async" /><figcaption>{t.mosaic[1][0]}<br />{t.mosaic[1][1]}</figcaption></figure><figure className="iv-about-mosaic-medium iv-reveal-img" style={{ "--reveal-delay": "0.24s" } as React.CSSProperties}><img src="/images/proposal-strategy.webp" alt="Illustration d'une séance de travail sur une identité visuelle" width={1024} height={1536} loading="lazy" decoding="async" /><figcaption>{t.mosaic[2][0]}<br />{t.mosaic[2][1]}</figcaption></figure></div>
     </section>
   );
 };

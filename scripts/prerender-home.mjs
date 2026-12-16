@@ -6,16 +6,16 @@ import path from 'node:path';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 import App from '../App.tsx';
-import HomeBelowFold from '../components/HomeBelowFold.tsx';
+import HomeEditorialLanding from '../components/HomeEditorialLanding.tsx';
 
 const indexPath = path.resolve('dist/index.html');
 let page = readFileSync(indexPath, 'utf8');
 assert.ok(page.includes('<div id="root"></div>'), 'Point de montage introuvable dans dist/index.html.');
 
-// La page client charge HomeBelowFold à la demande. Ici on le fournit directement
-// à App pour que React ne sérialise pas un fallback Suspense à la place du contenu.
+// La page client charge l’accueil éditorial à la demande. Ici on le fournit
+// directement à App pour pré-rendre son contenu sans fallback Suspense.
 const markup = renderToString(
-  React.createElement(React.StrictMode, null, React.createElement(App, { homeSections: HomeBelowFold }))
+  React.createElement(React.StrictMode, null, React.createElement(App, { homeSections: HomeEditorialLanding }))
 );
 assert.match(markup, /<h1\b/);
 assert.doesNotMatch(markup, /<!--\$!-->/, 'Le pré-rendu ne doit pas contenir un fallback Suspense.');

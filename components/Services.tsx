@@ -44,7 +44,7 @@ const Services: React.FC<ServicesProps> = ({ translations }) => {
       <div className="iv-services-grid iv-reveal-group">
         {items.map((item, index) => (
           <a key={item.title} href={serviceLinks[index] || '/#/devis'} className="iv-service-card">
-            <div className="iv-service-card-head"><b aria-hidden="true">↗</b></div>
+            <div className="iv-service-card-head"><span>0{index + 1}</span><b aria-hidden="true">↗</b></div>
             <h3>{item.title}</h3>
             <p>{item.description}</p>
             <div className="iv-service-card-footer"><span>{translations.discover || 'Découvrir'}</span></div>

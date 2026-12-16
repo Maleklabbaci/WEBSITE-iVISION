@@ -22,6 +22,7 @@ const QuoteForm: React.FC<QuoteFormProps> = ({ translations }) => {
     businessType: '',
     otherBusinessType: '',
     problems: [] as string[],
+    services: [] as string[],
     otherProblem: '',
     projectDescription: '',
     onlinePresence: '',
@@ -48,6 +49,9 @@ const QuoteForm: React.FC<QuoteFormProps> = ({ translations }) => {
     businessTypeOptions: t.businessTypeOptions || ['PME', 'E-commerce', 'Crèche', 'Centre de formation', 'Autre'],
     blocagesLabel: t.blocagesLabel || 'Vos blocages',
     blocagesOptions: t.blocagesOptions || ['Pas de visibilité en ligne', 'Génération de leads faible', 'Mauvaise conversion', 'Besoin de croissance', 'Concurrence forte', 'Autre'],
+    servicesLabel: t.servicesLabel || 'Services qui vous intéressent (facultatif)',
+    servicesSummaryLabel: t.servicesSummaryLabel || 'Services souhaités',
+    serviceOptions: t.serviceOptions || ['Vidéo', 'Design', 'Publicité Meta'],
     projectDescriptionLabel: t.projectDescriptionLabel || 'Description du projet',
     projectDescriptionPlaceholder: t.projectDescriptionPlaceholder || 'Décrivez brièvement votre besoin...',
     onlinePresenceNewLabel: t.onlinePresenceNewLabel || 'Présence en ligne actuelle',
@@ -58,8 +62,8 @@ const QuoteForm: React.FC<QuoteFormProps> = ({ translations }) => {
     paidAdsNewOptions: t.paidAdsNewOptions || ['Jamais', 'Peu d\'expérience', 'Expérience confirmée'],
     timelineLabel: t.timelineLabel || 'Timeline d\'engagement',
     timelineOptions: t.timelineOptions || ['Immédiat (< 1 mois)', '1-3 mois', '3-6 mois', 'Sans urgence'],
-    budgetMonthlyLabel: t.budgetMonthlyLabel || 'Budget mensuel',
-    budgetMonthlyOptions: t.budgetMonthlyOptions || ['30-50k DA', '50-100k DA', '100-200k DA', '200k+ DA'],
+    budgetMonthlyLabel: t.budgetMonthlyLabel || 'Budget envisagé',
+    budgetMonthlyOptions: t.budgetMonthlyOptions || ['À définir ensemble', 'Budget déjà défini', 'Je souhaite être conseillé'],
     summaryLabel: t.summaryLabel || 'Résumé de votre demande',
     contactInfoLabel: t.contactInfoLabel || 'Contact',
     profileLabel: t.profileLabel || 'Profil',
@@ -147,6 +151,15 @@ const QuoteForm: React.FC<QuoteFormProps> = ({ translations }) => {
     });
   };
 
+  const toggleService = (service: string) => {
+    setFormData(prev => ({
+      ...prev,
+      services: prev.services.includes(service)
+        ? prev.services.filter(item => item !== service)
+        : [...prev.services, service],
+    }));
+  };
+
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (formData.website.trim()) return;
@@ -170,6 +183,7 @@ const QuoteForm: React.FC<QuoteFormProps> = ({ translations }) => {
       email: formData.email || 'Non fourni',
       company: formData.company,
       businessType: businessTypeLabel,
+      services: formData.services.join(', '),
       problems: problemsLabel,
       projectDescription: formData.projectDescription,
       onlinePresence: formData.onlinePresence,
@@ -378,6 +392,32 @@ const QuoteForm: React.FC<QuoteFormProps> = ({ translations }) => {
               <div className="space-y-12 animate-fade-in-up">
                 <div>
                   <label className={labelClass}>
+                    {labels.servicesLabel} <span className="ml-2 text-white/30 font-medium normal-case tracking-normal text-[9px]">{labels.multipleChoice}</span>
+                  </label>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    {labels.serviceOptions.map((opt: string) => (
+                      <div
+                        key={opt}
+                        role="checkbox"
+                        aria-checked={formData.services.includes(opt)}
+                        tabIndex={0}
+                        onClick={() => toggleService(opt)}
+                        onKeyDown={event => handleCardKeyDown(event, () => toggleService(opt))}
+                        className={cardClass(formData.services.includes(opt))}
+                      >
+                        <span className="text-xs font-bold uppercase text-navy dark:text-white">{opt}</span>
+                        {formData.services.includes(opt) && (
+                          <div className="absolute top-4 right-4 text-brand-blue">
+                            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" /></svg>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label className={labelClass}>
                     {labels.blocagesLabel} <span className="ml-2 text-white/30 font-medium normal-case tracking-normal text-[9px]">{labels.multipleChoice}</span>
                     <span className="text-red-400 ml-2">*</span>
                   </label>
@@ -555,7 +595,7 @@ const QuoteForm: React.FC<QuoteFormProps> = ({ translations }) => {
               <div className="space-y-12 animate-fade-in-up">
                 <div>
                   <label className={labelClass}>{labels.budgetMonthlyLabel} <span className="text-red-400">*</span></label>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     {labels.budgetMonthlyOptions.map((opt: string) => (
                       <div
                         key={opt}
@@ -598,6 +638,12 @@ const QuoteForm: React.FC<QuoteFormProps> = ({ translations }) => {
                       <p className="text-[8px] font-medium uppercase tracking-widest text-brand-blue/60 mb-1">{labels.needLabel}</p>
                       <p className="text-navy dark:text-white font-bold truncate">{formData.problems.join(', ')}</p>
                     </div>
+                    {formData.services.length > 0 && (
+                      <div>
+                        <p className="text-[8px] font-medium uppercase tracking-widest text-brand-blue/60 mb-1">{labels.servicesSummaryLabel}</p>
+                        <p className="text-navy dark:text-white font-bold">{formData.services.join(', ')}</p>
+                      </div>
+                    )}
                     <div>
                       <p className="text-[8px] font-medium uppercase tracking-widest text-brand-blue/60 mb-1">{labels.engagementLabel}</p>
                       <p className="text-navy dark:text-white font-bold">{formData.timeline} • {formData.budget}</p>
