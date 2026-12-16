@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useLayoutEffect, useRef, Suspense, lazy } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, useTransition, Suspense, lazy } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Footer from './components/Footer';
@@ -6,35 +6,89 @@ import WhatsAppButton from './components/WhatsAppButton';
 import MobileConversionBar from './components/MobileConversionBar';
 import ScrollToTopButton from './components/ScrollToTopButton';
 import FloatingLanguageSwitcher from './components/FloatingLanguageSwitcher';
-import QuoteForm from './components/QuoteForm';
-import WebProjectQuoteForm from './components/WebProjectQuoteForm';
-import TrainingCenterLanding from './components/TrainingCenterLanding';
-import LanguageSelector from './components/LanguageSelector';
-import GuideOverlay from './components/GuideOverlay';
 import { translations, Language } from './lib/translations';
 import { getLegacyServicePage, parseRoute } from './lib/router';
 import { updateSEO } from './lib/seo-utils';
 import { initReveal } from './lib/reveal';
 import { WHATSAPP_NUMBER } from './lib/config';
+import { getScrollBehavior } from './lib/scroll';
 
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 // ===== LAZY LOADING (Performance) =====
-const BlogList = lazy(() => import('./components/BlogList'));
-const BlogPostPage = lazy(() => import('./components/BlogPostPage'));
-const ServicePage = lazy(() => import('./components/ServicePage'));
-const InteractiveToolsPage = lazy(() => import('./components/InteractiveToolsPage'));
-const HomeEditorialLanding = lazy(() => import('./components/HomeEditorialLanding'));
+// Les loaders sont partagés avec le préchargement au survol / focus : un clic
+// sur une route interne peut ainsi réutiliser un module déjà en téléchargement.
+const loadBlogList = () => import('./components/BlogList');
+const loadBlogPostPage = () => import('./components/BlogPostPage');
+const loadServicePage = () => import('./components/ServicePage');
+const loadInteractiveToolsPage = () => import('./components/InteractiveToolsPage');
+const loadHomeEditorialLanding = () => import('./components/HomeEditorialLanding');
+const loadQuoteForm = () => import('./components/QuoteForm');
+const loadWebProjectQuoteForm = () => import('./components/WebProjectQuoteForm');
+const loadTrainingCenterLanding = () => import('./components/TrainingCenterLanding');
+
+const BlogList = lazy(loadBlogList);
+const BlogPostPage = lazy(loadBlogPostPage);
+const ServicePage = lazy(loadServicePage);
+const InteractiveToolsPage = lazy(loadInteractiveToolsPage);
+const HomeEditorialLanding = lazy(loadHomeEditorialLanding);
+const QuoteForm = lazy(loadQuoteForm);
+const WebProjectQuoteForm = lazy(loadWebProjectQuoteForm);
+const TrainingCenterLanding = lazy(loadTrainingCenterLanding);
+const LanguageSelector = lazy(() => import('./components/LanguageSelector'));
+const GuideOverlay = lazy(() => import('./components/GuideOverlay'));
+
+const prefetchedRoutes = new Set<string>();
+
+const prefetchRouteChunk = (href: string) => {
+  if (typeof window === 'undefined') return;
+
+  let url: URL;
+  try {
+    url = new URL(href, window.location.href);
+  } catch {
+    return;
+  }
+  if (url.origin !== window.location.origin || !url.hash.startsWith('#/')) return;
+
+  const [path, query = ''] = url.hash.slice(1).split('?');
+  const params = new URLSearchParams(query);
+  let key = '';
+  let loader: (() => Promise<unknown>) | undefined;
+
+  if (path === '/blog') {
+    key = 'blog';
+    loader = loadBlogList;
+  } else if (path.startsWith('/blog/')) {
+    key = 'blog-post';
+    loader = loadBlogPostPage;
+  } else if (path.startsWith('/services/')) {
+    key = 'service';
+    loader = loadServicePage;
+  } else if (path === '/devis' && params.get('service') === 'site-web') {
+    key = 'web-quote';
+    loader = loadWebProjectQuoteForm;
+  } else if (path === '/devis') {
+    key = 'quote';
+    loader = loadQuoteForm;
+  } else if (path === '/outils') {
+    key = 'tools';
+    loader = loadInteractiveToolsPage;
+  } else if (path === '/centres' || path === '/academiq') {
+    key = 'centres';
+    loader = loadTrainingCenterLanding;
+  }
+
+  if (!key || !loader || prefetchedRoutes.has(key)) return;
+  prefetchedRoutes.add(key);
+  void loader().catch(() => prefetchedRoutes.delete(key));
+};
 
 // ===== PAGE LOADER =====
 const PageLoader: React.FC<{ language?: Language }> = ({ language = 'fr' }) => (
-  <div className="min-h-screen flex items-center justify-center">
-    <div className="flex flex-col items-center gap-4">
-      <div className="w-12 h-12 border-4 border-brand-blue/20 border-t-brand-blue rounded-full animate-spin"></div>
-      <p className="text-brand-gray text-sm font-medium uppercase tracking-widest">
-        {language === 'ar' ? 'جارٍ التحميل...' : 'Chargement...'}
-      </p>
-    </div>
+  <div className="iv-route-loader-shell" role="status" aria-live="polite" aria-busy="true">
+    <span className="iv-route-loader" aria-hidden="true" />
+    <p>{language === 'ar' ? 'جارٍ التحميل...' : language === 'en' ? 'Loading…' : 'Chargement…'}</p>
   </div>
 );
 
@@ -181,6 +235,7 @@ const App: React.FC<{ homeSections?: React.ComponentType<HomeSectionsProps> }> =
   const [policyType, setPolicyType] = useState<'privacy' | 'terms' | null>(null);
   const [currentView, setCurrentView] = useState<ViewType>('home');
   const [currentSlug, setCurrentSlug] = useState<string>('');
+  const [isRoutePending, startRouteTransition] = useTransition();
   const languageChangeAnchorTop = useRef<number | null>(null);
 
   // L’entrée sur la home reste immédiate, comme sur l’expérience de référence.
@@ -197,6 +252,23 @@ const App: React.FC<{ homeSections?: React.ComponentType<HomeSectionsProps> }> =
   }, []);
 
   useEffect(() => {
+    const prefetchFromLinkIntent = (event: Event) => {
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLAnchorElement>('a[href]');
+      if (link) prefetchRouteChunk(link.href);
+    };
+
+    document.addEventListener('pointerover', prefetchFromLinkIntent, true);
+    document.addEventListener('pointerdown', prefetchFromLinkIntent, true);
+    document.addEventListener('focusin', prefetchFromLinkIntent, true);
+    return () => {
+      document.removeEventListener('pointerover', prefetchFromLinkIntent, true);
+      document.removeEventListener('pointerdown', prefetchFromLinkIntent, true);
+      document.removeEventListener('focusin', prefetchFromLinkIntent, true);
+    };
+  }, []);
+
+  useEffect(() => {
     const handleHashChange = () => {
       const rawHash = window.location.hash || '';
       const { view, slug } = parseHash();
@@ -207,11 +279,12 @@ const App: React.FC<{ homeSections?: React.ComponentType<HomeSectionsProps> }> =
           return;
         }
       }
-      setCurrentView(view);
-      setCurrentSlug(slug || '');
+      startRouteTransition(() => {
+        setCurrentView(view);
+        setCurrentSlug(slug || '');
+      });
       if (view !== 'home') {
         setShowGuide(false);
-        window.scrollTo(0, 0);
         return;
       }
       // Sur la home : si l'ancre pointe vers une section (#about, #contact, #services, #etudes-de-cas, #work...), scroller vers la section
@@ -225,18 +298,22 @@ const App: React.FC<{ homeSections?: React.ComponentType<HomeSectionsProps> }> =
       ) {
         const scrollToSection = () => {
           const el = document.querySelector(sectionHash);
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
+          if (el) el.scrollIntoView({ behavior: getScrollBehavior() });
         };
         window.setTimeout(scrollToSection, 120);
         window.setTimeout(scrollToSection, 420);
       } else {
-        window.scrollTo(0, 0);
+        window.scrollTo({ top: 0, behavior: getScrollBehavior() });
       }
     };
     window.addEventListener('hashchange', handleHashChange);
     handleHashChange();
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
+
+  useIsomorphicLayoutEffect(() => {
+    if (currentView !== 'home') window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [currentView, currentSlug]);
 
   useIsomorphicLayoutEffect(() => {
     document.documentElement.lang = language;
@@ -332,12 +409,20 @@ const App: React.FC<{ homeSections?: React.ComponentType<HomeSectionsProps> }> =
         );
 
       case 'centres':
-        return <TrainingCenterLanding language={language} />;
+        return (
+          <Suspense fallback={<PageLoader language={language} />}>
+            <TrainingCenterLanding language={language} />
+          </Suspense>
+        );
 
       case 'quote':
-        return currentSlug === 'site-web'
-          ? <WebProjectQuoteForm language={language} onOpenPolicy={() => setPolicyType('privacy')} />
-          : <QuoteForm translations={{ form: t.contact.form }} />;
+        return (
+          <Suspense fallback={<PageLoader language={language} />}>
+            {currentSlug === 'site-web'
+              ? <WebProjectQuoteForm language={language} onOpenPolicy={() => setPolicyType('privacy')} />
+              : <QuoteForm translations={{ form: t.contact.form }} />}
+          </Suspense>
+        );
         
       case 'home':
       default:
@@ -357,6 +442,13 @@ const App: React.FC<{ homeSections?: React.ComponentType<HomeSectionsProps> }> =
   return (
     <div className="iv-app-shell min-h-screen relative font-sans overflow-x-clip selection:bg-brand-blue selection:text-white">
       <StaticBackground />
+      {isRoutePending && (
+        <div className="iv-route-progress" role="status">
+          <span className="sr-only">
+            {language === 'ar' ? 'جارٍ تحميل الصفحة' : language === 'en' ? 'Loading page' : 'Chargement de la page'}
+          </span>
+        </div>
+      )}
       
       {!isLoading && (
         <>
@@ -372,20 +464,24 @@ const App: React.FC<{ homeSections?: React.ComponentType<HomeSectionsProps> }> =
         <div 
           className={`fixed inset-0 z-[100] flex items-center justify-center p-6 bg-black/80 backdrop-blur-md transition-all duration-500 ${isExitingLangSelector ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
         >
+          <Suspense fallback={null}>
             <div className={`transition-all duration-500 transform ${isExitingLangSelector ? 'scale-110 blur-lg' : 'scale-100 blur-0'}`}>
-                <LanguageSelector onSelectLanguage={handleSelectLanguage} />
+              <LanguageSelector onSelectLanguage={handleSelectLanguage} />
             </div>
+          </Suspense>
         </div>
       )}
 
       {!isLoading && !showLangSelector && showGuide && currentView === 'home' && (
-        <GuideOverlay 
-          language={language} 
-          onClose={() => {
-            setShowGuide(false);
-            localStorage.setItem('ivision-guide-shown', 'true');
-          }} 
-        />
+        <Suspense fallback={null}>
+          <GuideOverlay
+            language={language}
+            onClose={() => {
+              setShowGuide(false);
+              localStorage.setItem('ivision-guide-shown', 'true');
+            }}
+          />
+        </Suspense>
       )}
 
       <PolicyModal isOpen={!!policyType} onClose={() => setPolicyType(null)} type={policyType || 'privacy'} language={language} />

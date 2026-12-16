@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Language } from '../lib/translations';
+import { getScrollBehavior } from '../lib/scroll';
 
 interface HeaderProps {
   translations: {
@@ -105,12 +106,12 @@ const Header: React.FC<HeaderProps> = ({
     const targetSelector = href === '#work' ? '#etudes-de-cas' : href;
     const scrollToTarget = (attempt = 0) => {
       if (targetSelector === '#home' || targetSelector === '#accueil') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: getScrollBehavior() });
         return;
       }
       const el = document.querySelector(targetSelector);
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
+        el.scrollIntoView({ behavior: getScrollBehavior() });
       } else if (attempt < 5) {
         window.setTimeout(() => scrollToTarget(attempt + 1), 120);
       }

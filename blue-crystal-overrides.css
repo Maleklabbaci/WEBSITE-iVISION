@@ -4198,46 +4198,76 @@ html[lang^="ar"] .iv-home-page .iv-home-primary .iv-hero-title-wrap h1 > span,
 
 @media (max-width: 900px) {
   .iv-home-page .iv-home-primary .iv-hero-title-stage {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "social"
-      "title";
-    gap: .65rem;
+    --iv-social-orbit-edge: clamp(7.8rem, 24vw, 12rem);
+    --iv-social-orbit-mid: clamp(8.6rem, 27vw, 13rem);
+    display: block;
   }
 
   .iv-home-page .iv-home-primary .iv-hero-title-stage .iv-hero-title-wrap {
-    grid-area: title;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-width: 0;
   }
 
   .iv-home-page .iv-home-primary .iv-hero-social-row {
-    position: static;
-    grid-area: social;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: max-content;
-    max-width: 100%;
-    margin-inline: auto;
-    gap: .15rem;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
   }
 
   .iv-home-page .iv-home-primary .iv-hero-social-pair {
-    display: flex;
-    align-items: center;
-    gap: .15rem;
+    position: static;
+    display: block;
   }
 
   .iv-home-page .iv-home-primary .iv-hero-social-badge {
-    position: static;
-    flex: 0 0 auto;
-    width: clamp(1.55rem, 7vw, 1.8rem);
-    height: clamp(1.55rem, 7vw, 1.8rem);
+    position: absolute;
+    width: clamp(1rem, 2.6vw, 1.25rem);
+    height: clamp(1rem, 2.6vw, 1.25rem);
+  }
+
+  .iv-home-page .iv-home-primary .iv-hero-social-badge--instagram {
+    top: 2%;
+    left: calc(50% - var(--iv-social-orbit-edge));
+  }
+
+  .iv-home-page .iv-home-primary .iv-hero-social-badge--snapchat {
+    top: calc(50% - .625rem);
+    left: calc(50% - var(--iv-social-orbit-mid));
+  }
+
+  .iv-home-page .iv-home-primary .iv-hero-social-badge--facebook {
+    bottom: 2%;
+    left: calc(50% - var(--iv-social-orbit-edge));
+  }
+
+  .iv-home-page .iv-home-primary .iv-hero-social-badge--tiktok {
+    top: 2%;
+    right: calc(50% - var(--iv-social-orbit-edge));
+  }
+
+  .iv-home-page .iv-home-primary .iv-hero-social-badge--youtubeshorts {
+    top: calc(50% - .625rem);
+    right: calc(50% - var(--iv-social-orbit-mid));
+  }
+
+  .iv-home-page .iv-home-primary .iv-hero-social-badge--googleads {
+    bottom: 2%;
+    right: calc(50% - var(--iv-social-orbit-edge));
   }
 
   .iv-home-page .iv-home-primary .iv-hero-social-badge > svg {
-    width: .82rem;
-    height: .82rem;
+    width: .62rem;
+    height: .62rem;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 900px) {
+  .iv-home-page .iv-home-primary .iv-hero-title-stage {
+    --iv-social-orbit-edge: 8.5rem;
+    --iv-social-orbit-mid: 9.1rem;
   }
 }
 
@@ -4245,5 +4275,75 @@ html[lang^="ar"] .iv-home-page .iv-home-primary .iv-hero-title-wrap h1 > span,
   .iv-home-page .iv-home-primary .iv-hero-social-badge {
     animation: none;
     will-change: auto;
+  }
+}
+
+/* Navigation fluide : l'ancienne page reste visible pendant le chargement du prochain chunk. */
+.iv-route-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 11000;
+  height: 2px;
+  overflow: hidden;
+  background: rgba(5, 84, 249, .12);
+  pointer-events: none;
+}
+
+.iv-route-progress::after {
+  display: block;
+  width: 36%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #0554F9 36%, #7CB5FF 68%, transparent);
+  content: '';
+  animation: iv-route-progress-sweep 1.1s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+
+@keyframes iv-route-progress-sweep {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(380%); }
+}
+
+.iv-route-loader-shell {
+  display: flex;
+  min-height: min(58svh, 38rem);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .85rem;
+  padding: 3rem 1.5rem;
+  background: #FFFFFF;
+  color: #30466B;
+}
+
+.iv-route-loader-shell p {
+  margin: 0;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.iv-route-loader {
+  width: 1.65rem;
+  height: 1.65rem;
+  border: 2px solid rgba(5, 84, 249, .16);
+  border-top-color: #0554F9;
+  border-radius: 50%;
+  animation: iv-route-loader-spin .8s linear infinite;
+}
+
+@keyframes iv-route-loader-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iv-route-progress::after {
+    width: 100%;
+    transform: none;
+    animation: none;
+  }
+
+  .iv-route-loader {
+    animation: none;
   }
 }
