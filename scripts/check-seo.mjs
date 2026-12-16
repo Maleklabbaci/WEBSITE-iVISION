@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 
 const dist = path.resolve('dist');
@@ -27,6 +27,8 @@ assert.match(heroMarkup, /MARKETING DIGITAL · ALGÉRIE/);
 assert.match(heroMarkup, /Demander un rappel/);
 assert.match(heroMarkup, /class="iv-hero-background" aria-hidden="true"/);
 assert.match(heroMarkup, /src="\/images\/ivision-hero-office-2x\.webp"/);
+assert.match(heroMarkup, /srcSet="\/images\/ivision-hero-office-1x\.webp 736w, \/images\/ivision-hero-office-2x\.webp 1472w, \/images\/ivision-hero-office-3x\.webp 2048w"/i, 'Le hero doit servir une version adaptée à la densité d’écran.');
+assert.match(heroMarkup, /sizes="100vw"/);
 assert.match(heroMarkup, /alt=""/);
 assert.match(heroMarkup, /class="iv-hero-divider" aria-hidden="true"/);
 assert.match(heroMarkup, /viewBox="0 0 1440 120"/);
@@ -40,8 +42,19 @@ const rightHeroSocial = heroMarkup.match(/<div class="iv-hero-social-pair iv-her
 assert.equal((leftHeroSocial.match(/class="iv-hero-social-badge /g) || []).length, 3, 'Trois logos doivent former l’arc gauche.');
 assert.equal((rightHeroSocial.match(/class="iv-hero-social-badge /g) || []).length, 3, 'Trois logos doivent former l’arc droit.');
 assert.doesNotMatch(heroMarkup, /iv-hero-showcase/, 'La photo du hero ne doit plus être rendue dans un petit cadre.');
-assert.match(homepage, /rel="preload" as="image" href="\/images\/ivision-hero-office-2x\.webp"/);
-assert.ok(existsSync(path.join(dist, 'images/ivision-hero-office-2x.webp')), 'La photo 2× du hero doit être copiée dans le build.');
+const heroPreloadHints = homepage.match(/<link rel="preload"[^>]*(?:imageSrcSet|imagesrcset)="[^"]*ivision-hero-office[^"]*"[^>]*\/?\s*>/gi) || [];
+assert.equal(heroPreloadHints.length, 1, 'Le hero doit avoir une seule indication de préchargement responsive.');
+assert.match(heroPreloadHints[0], /imagesizes="100vw"/i);
+assert.match(heroPreloadHints[0], /href="\/images\/ivision-hero-office-2x\.webp"/i);
+const heroImage1x = path.join(dist, 'images/ivision-hero-office-1x.webp');
+const heroImage2x = path.join(dist, 'images/ivision-hero-office-2x.webp');
+const heroImage3x = path.join(dist, 'images/ivision-hero-office-3x.webp');
+assert.ok(existsSync(heroImage1x), 'La photo 1× du hero doit être copiée dans le build.');
+assert.ok(existsSync(heroImage2x), 'La photo 2× du hero doit être copiée dans le build.');
+assert.ok(existsSync(heroImage3x), 'La photo 3× du hero doit être copiée dans le build.');
+assert.ok(statSync(heroImage1x).size <= 70 * 1024, 'La photo 1× du hero doit rester sous 70 Ko.');
+assert.ok(statSync(heroImage2x).size <= 180 * 1024, 'La photo 2× du hero doit rester sous 180 Ko.');
+assert.ok(statSync(heroImage3x).size <= 300 * 1024, 'La photo 3× du hero doit rester sous 300 Ko.');
 assert.equal((heroMarkup.match(/class="iv-hero-cta"/g) || []).length, 1, 'Le hero doit proposer un seul CTA principal.');
 assert.doesNotMatch(heroMarkup, /iv-hero-inclusions|Audit gratuit|Nos services|iv-hero-scroll|iv-hero-stats-card/, 'Le hero reste centré sur la promesse, le rappel et le visuel éditorial.');
 assert.doesNotMatch(homepage, /iv-home-price-banner|iv-home-price-band/, 'La bande tarifaire ne doit plus apparaître sous le hero.');
@@ -100,12 +113,17 @@ assert.ok(
   homepageHeroCss.includes('animation: iv-hero-social-float 1.8s ease-in-out infinite;') &&
   homepageHeroCss.includes('@keyframes iv-hero-social-float') &&
   homepageHeroCss.includes('@media (max-width: 900px)') &&
-  homepageHeroCss.includes('grid-template-areas:') &&
-  homepageHeroCss.includes('"social"') &&
-  homepageHeroCss.includes('width: clamp(1.55rem, 7vw, 1.8rem);') &&
+  homepageHeroCss.includes('--iv-social-orbit-edge: clamp(7.8rem, 24vw, 12rem);') &&
+  homepageHeroCss.includes('--iv-social-orbit-mid: clamp(8.6rem, 27vw, 13rem);') &&
+  homepageHeroCss.includes('left: calc(50% - var(--iv-social-orbit-edge));') &&
+  homepageHeroCss.includes('right: calc(50% - var(--iv-social-orbit-edge));') &&
+  homepageHeroCss.includes('left: calc(50% - var(--iv-social-orbit-mid));') &&
+  homepageHeroCss.includes('width: clamp(1rem, 2.6vw, 1.25rem);') &&
+  homepageHeroCss.includes('@media (min-width: 769px) and (max-width: 900px)') &&
+  homepageHeroCss.includes('--iv-social-orbit-edge: 8.5rem;') &&
   homepageHeroCss.includes('@media (prefers-reduced-motion: reduce)') &&
   homepageHeroCss.includes('animation: none;'),
-  'Le hero doit garder sa photo, sa navigation adaptative, sa vague et six logos identiques, en demi-cercles animés et responsives.'
+  'Le hero doit garder sa photo, sa navigation adaptative, sa vague et six logos identiques autour du titre en orbite circulaire.'
 );
 assert.ok(existsSync(path.join(dist, 'images/portfolio-cabinet-noura-1280.webp')), 'Capture réelle du projet manquante.');
 assert.match(homepage, /"@type": "Organization"/);

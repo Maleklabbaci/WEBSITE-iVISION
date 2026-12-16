@@ -20,6 +20,8 @@ const Hero: React.FC<HeroProps> = ({ translations, onQuoteClick, language = 'fr'
       <div className="iv-hero-background" aria-hidden="true">
         <img
           src="/images/ivision-hero-office-2x.webp"
+          srcSet="/images/ivision-hero-office-1x.webp 736w, /images/ivision-hero-office-2x.webp 1472w, /images/ivision-hero-office-3x.webp 2048w"
+          sizes="100vw"
           alt=""
           width={1472}
           height={1840}

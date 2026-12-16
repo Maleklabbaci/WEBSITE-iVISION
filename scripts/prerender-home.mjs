@@ -22,9 +22,23 @@ assert.doesNotMatch(markup, /<!--\$!-->/, 'Le pré-rendu ne doit pas contenir un
 
 // React 19 peut précharger les images prioritaires. Les mettre dans <head> plutôt
 // qu'au début du conteneur hydraté évite de confondre les enfants du composant.
-const preloads = markup.match(/^(?:<link rel="preload"[^>]*\/>)+/)?.[0] || '';
-const content = markup.slice(preloads.length);
-page = page.replace('</head>', `${preloads}\n  </head>`);
+const preloadMarkup = markup.match(/^(?:<link rel="preload"[^>]*\/>)+/)?.[0] || '';
+const content = markup.slice(preloadMarkup.length);
+const getPreloadKey = (tag) => {
+  const attribute = (name) => tag.match(new RegExp(`\\b${name}="([^"]*)"`, 'i'))?.[1] || '';
+  const source = attribute('imagesrcset') || attribute('href');
+  return [attribute('as'), source, attribute('imagesizes')].join('|');
+};
+const existingPreloads = new Set(
+  [...page.matchAll(/<link\b(?=[^>]*\brel="preload")[^>]*\/?\s*>/gi)].map(([tag]) => getPreloadKey(tag))
+);
+const uniquePreloads = (preloadMarkup.match(/<link\b[^>]*\/>/gi) || []).filter((tag) => {
+  const key = getPreloadKey(tag);
+  if (existingPreloads.has(key)) return false;
+  existingPreloads.add(key);
+  return true;
+}).join('');
+page = page.replace('</head>', `${uniquePreloads}\n  </head>`);
 page = page.replace('<div id="root"></div>', `<div id="root">${content}</div>`);
 writeFileSync(indexPath, page);
 console.log('Accueil pré-rendu : H1 et services accessibles sans JavaScript.');
