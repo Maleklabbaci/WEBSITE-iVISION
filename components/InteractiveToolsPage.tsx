@@ -18,91 +18,15 @@ function resolveTool(raw?: string): ToolKey {
   return 'diagnostic';
 }
 
-const FONT_COMPARATOR_OPTIONS = [
-  {
-    id: 'pinyon',
-    name: 'Cormorant Garamond 500 + Pinyon Script',
-    tag: 'CALLIGRAPHIE HAUTE-COUTURE · ACTIF',
-    family: "'Cormorant Garamond', Georgia, serif",
-    scriptFamily: "'Pinyon Script', cursive",
-    weight: 500,
-    noteFr: 'Calligraphie éditoriale française très chic : contraste spectaculaire avec les majuscules de Cormorant Garamond 500.',
-    noteAr: 'خط كاليغرافي فرنسي فاخر يمنح تبايناً راقياً مع عناوين Cormorant Garamond.',
-  },
-  {
-    id: 'allura',
-    name: 'Cormorant Garamond 500 + Allura',
-    tag: 'SIGNATURE FLUIDE & MODERNE',
-    family: "'Cormorant Garamond', Georgia, serif",
-    scriptFamily: "'Allura', cursive",
-    weight: 500,
-    noteFr: 'Script manuscrit très lisible, aérien et naturel : parfait pour une lecture rapide sur mobile et desktop.',
-    noteAr: 'خط يدوي انسيابي وواضح جداً للقراءة السريعة على الهاتف والحاسوب.',
-  },
-  {
-    id: 'parisienne',
-    name: 'Cormorant Garamond 500 + Parisienne',
-    tag: 'ÉLÉGANCE PARISIENNE',
-    family: "'Cormorant Garamond', Georgia, serif",
-    scriptFamily: "'Parisienne', cursive",
-    weight: 500,
-    noteFr: 'Inspirée des publicités vintage parisiennes : courbes souples et rebondies très chaleureuses.',
-    noteAr: 'مستوحى من الإعلانات الباريسية الكلاسيكية بانحناءات ناعمة ودافئة.',
-  },
-  {
-    id: 'greatvibes',
-    name: 'Cormorant Garamond 500 + Great Vibes',
-    tag: 'PLUME EXPRESSIVE DE LUXE',
-    family: "'Cormorant Garamond', Georgia, serif",
-    scriptFamily: "'Great Vibes', cursive",
-    weight: 500,
-    noteFr: 'Pleins et déliés très marqués avec de belles majuscules calligraphiées.',
-    noteAr: 'حروف يدوية بارزة بتفاصيل غنية في البدايات والنهايات.',
-  },
-  {
-    id: 'alexbrush',
-    name: 'Cormorant Garamond 500 + Alex Brush',
-    tag: 'PINCEAU CALLIGRAPHIQUE',
-    family: "'Cormorant Garamond', Georgia, serif",
-    scriptFamily: "'Alex Brush', cursive",
-    weight: 500,
-    noteFr: 'Script fluide aux liaisons courtes et très nettes, proche d’une signature à l’encre.',
-    noteAr: 'خط فرشاة متوازن وواضح قريب من التوقيع اليدوي بالحبر.',
-  },
-  {
-    id: 'caveat',
-    name: 'Cormorant Garamond 500 + Caveat',
-    tag: 'NOTE MANUSCRITE STUDIO CRÉATIF',
-    family: "'Cormorant Garamond', Georgia, serif",
-    scriptFamily: "'Caveat', cursive",
-    weight: 500,
-    noteFr: 'Style écriture main levée / carnet de directeur artistique (moins calligraphique, plus spontané).',
-    noteAr: 'أسلوب كتابة يدوية عفوية تشبه ملاحظات المدير الفني في الاستوديو.',
-  },
-];
+const TOOL_DISPLAY_FONT = "var(--iv-display-font, 'Inter Tight', 'Noto Kufi Arabic', sans-serif)";
 
 const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, initialTool }) => {
   const isAr = language === 'ar';
   const [activeTool, setActiveTool] = useState<ToolKey>(() => resolveTool(initialTool));
-  const [previewFontId, setPreviewFontId] = useState<string>('caveat');
 
   useEffect(() => {
     setActiveTool(resolveTool(initialTool));
   }, [initialTool]);
-
-  const activeFontObj = useMemo(
-    () => FONT_COMPARATOR_OPTIONS.find((f) => f.id === previewFontId) || FONT_COMPARATOR_OPTIONS[0],
-    [previewFontId]
-  );
-
-  const handleApplyPreviewFont = (fontId: string) => {
-    setPreviewFontId(fontId);
-    const chosen = FONT_COMPARATOR_OPTIONS.find((f) => f.id === fontId);
-    if (chosen && typeof document !== 'undefined') {
-      document.documentElement.style.setProperty('--iv-display-font', chosen.family);
-      document.documentElement.style.setProperty('--iv-script-font', chosen.scriptFamily);
-    }
-  };
 
   const selectTool = (tool: ToolKey, scrollToWorkspace = false) => {
     setActiveTool(tool);
@@ -521,7 +445,7 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
   const activeTabInfo = toolsTabs.find((t) => t.id === activeTool) || toolsTabs[0];
 
   return (
-    <div style={{ background: '#f2ede4', color: '#14120f', minHeight: '100vh' }}>
+    <div className="iv-tools-page">
       {/* ===== 1. HERO SOMBRE ÉDITORIAL (100% aligné sur creation-site-web-algerie.html) ===== */}
       <header className="iv-tools-hero">
         <div className="iv-tools-wrap">
@@ -534,19 +458,19 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                   width: '0.45rem',
                   height: '0.45rem',
                   borderRadius: '50%',
-                  background: '#f2ede4',
-                  boxShadow: '0 0 12px rgba(242, 237, 228, 0.7)',
+                  background: 'var(--iv-accent, #0554F9)',
+                  boxShadow: '0 0 12px rgba(5, 84, 249, 0.28)',
                 }}
               />
-              <a href="/" style={{ color: '#f2ede4', textDecoration: 'none' }}>
+              <a href="/" style={{ color: 'var(--iv-ink, #071E47)', textDecoration: 'none' }}>
                 {isAr ? '← الرئيسية' : '← Accueil'}
               </a>
               <span>/</span>
-              <a href="/agence-marketing-digital-algerie.html" style={{ color: 'rgba(242, 237, 228, 0.72)', textDecoration: 'none' }}>
+              <a href="/agence-marketing-digital-algerie.html" style={{ color: 'var(--iv-muted-ink, #30466B)', textDecoration: 'none' }}>
                 {isAr ? 'التسويق الرقمي' : 'Marketing digital'}
               </a>
               <span>/</span>
-              <span style={{ color: '#f2ede4' }}>{isAr ? 'الأدوات التفاعلية' : 'Outils & Simulateurs'}</span>
+              <span style={{ color: 'var(--iv-ink, #071E47)' }}>{isAr ? 'الأدوات التفاعلية' : 'Outils & Simulateurs'}</span>
             </div>
 
             <div className="iv-tools-crumb-links">
@@ -560,7 +484,7 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                       background: 'none',
                       border: 0,
                       padding: 0,
-                      color: activeTool === tab.id ? '#f2ede4' : 'rgba(242, 237, 228, 0.62)',
+                      color: activeTool === tab.id ? 'var(--iv-accent, #0554F9)' : 'var(--iv-muted-ink, #30466B)',
                       fontSize: '0.6rem',
                       fontWeight: 700,
                       letterSpacing: '0.14em',
@@ -583,7 +507,7 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
               <p
                 style={{
                   margin: '0 0 1rem',
-                  color: '#a69b8b',
+                  color: 'var(--iv-accent, #0554F9)',
                   fontSize: '0.62rem',
                   fontWeight: 700,
                   letterSpacing: '0.16em',
@@ -596,30 +520,30 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                 id="tools-page-title"
                 style={{
                   margin: '0 0 1.4rem',
-                  fontFamily: activeFontObj.family,
-                  fontWeight: activeFontObj.weight,
+                  fontFamily: TOOL_DISPLAY_FONT,
+                  fontWeight: 500,
                   fontSize: 'clamp(2.4rem, 5.3vw, 5.5rem)',
                   lineHeight: 0.94,
                   letterSpacing: '-0.025em',
                   textTransform: 'uppercase',
-                  color: '#f2ede4',
+                  color: 'var(--iv-ink, #071E47)',
                 }}
               >
                 {isAr ? (
                   <>
-                    شخّص حضورك <em style={{ fontStyle: 'normal', color: '#a69b8b' }}>الرقمي</em> بدقة.
+                    شخّص حضورك <em style={{ fontStyle: 'normal', color: 'var(--iv-accent, #0554F9)' }}>الرقمي</em> بدقة.
                   </>
                 ) : (
                   <>
                     Outils &amp;{' '}
                     <em
                       style={{
-                        fontFamily: activeFontObj.scriptFamily,
+                        fontFamily: TOOL_DISPLAY_FONT,
                         fontStyle: 'normal',
                         fontWeight: 500,
                         textTransform: 'capitalize',
                         fontSize: '1.12em',
-                        color: '#a69b8b',
+                        color: 'var(--iv-accent, #0554F9)',
                       }}
                     >
                       simulateurs
@@ -632,7 +556,7 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                 style={{
                   maxWidth: '42rem',
                   margin: '0 0 1.9rem',
-                  color: 'rgba(242, 237, 228, 0.82)',
+                  color: 'var(--iv-muted-ink, #30466B)',
                   fontSize: 'clamp(0.95rem, 1.15vw, 1.12rem)',
                   lineHeight: 1.68,
                 }}
@@ -653,9 +577,9 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                     minHeight: '2.95rem',
                     padding: '0.78rem 1.35rem',
                     borderRadius: '999px',
-                    background: '#f2ede4',
-                    color: '#14120f',
-                    border: '1px solid #f2ede4',
+                    background: 'var(--iv-accent, #0554F9)',
+                    color: 'var(--iv-paper, #FFFFFF)',
+                    border: '1px solid var(--iv-accent, #0554F9)',
                     fontSize: '0.62rem',
                     fontWeight: 700,
                     letterSpacing: '0.09em',
@@ -676,9 +600,9 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                     minHeight: '2.95rem',
                     padding: '0.78rem 1.35rem',
                     borderRadius: '999px',
-                    background: 'transparent',
-                    color: '#f2ede4',
-                    border: '1px solid rgba(242, 237, 228, 0.45)',
+                    background: 'var(--iv-surface, #EDF6FF)',
+                    color: 'var(--iv-ink, #071E47)',
+                    border: '1px solid var(--iv-stroke, #D2E6FA)',
                     fontSize: '0.62rem',
                     fontWeight: 700,
                     letterSpacing: '0.09em',
@@ -698,17 +622,17 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
               style={{
                 position: 'relative',
                 padding: 'clamp(0.85rem, 1.5vw, 1.2rem)',
-                border: '1px solid rgba(242, 237, 228, 0.18)',
+                border: '1px solid var(--iv-stroke, #D2E6FA)',
                 borderRadius: '1.35rem',
-                background: '#1c1a17',
-                boxShadow: '0 26px 70px rgba(0, 0, 0, 0.28)',
+                background: 'var(--iv-surface, #EDF6FF)',
+                boxShadow: '0 26px 70px rgba(7, 30, 71, 0.12)',
               }}
             >
               <div
                 style={{
                   borderRadius: '0.95rem',
-                  background: '#fbf8f2',
-                  color: '#14120f',
+                  background: 'var(--iv-surface, #EDF6FF)',
+                  color: 'var(--iv-ink, #071E47)',
                   padding: '1.25rem',
                   display: 'grid',
                   gap: '0.55rem',
@@ -720,12 +644,12 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                     justifyContent: 'space-between',
                     alignItems: 'center',
                     paddingBottom: '0.65rem',
-                    borderBottom: '1px solid rgba(20, 18, 15, 0.12)',
+                    borderBottom: '1px solid rgba(7, 30, 71, 0.12)',
                     fontSize: '0.62rem',
                     fontWeight: 700,
                     letterSpacing: '0.14em',
                     textTransform: 'uppercase',
-                    color: '#6b6259',
+                    color: 'var(--iv-muted-ink, #30466B)',
                   }}
                 >
                   <span>{isAr ? 'اختر الأداة التفاعلية' : 'Sélectionner un simulateur'}</span>
@@ -746,9 +670,9 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                         gap: '0.8rem',
                         padding: '0.7rem 0.9rem',
                         borderRadius: '0.7rem',
-                        border: active ? '1px solid #14120f' : '1px solid rgba(20, 18, 15, 0.12)',
-                        background: active ? '#14120f' : '#f2ede4',
-                        color: active ? '#f2ede4' : '#14120f',
+                        border: active ? '1px solid var(--iv-accent, #0554F9)' : '1px solid rgba(7, 30, 71, 0.12)',
+                        background: active ? 'var(--iv-accent, #0554F9)' : 'var(--iv-paper, #FFFFFF)',
+                        color: active ? 'var(--iv-paper, #FFFFFF)' : 'var(--iv-ink, #071E47)',
                         textAlign: isAr ? 'right' : 'left',
                         cursor: 'pointer',
                         transition: 'all 0.2s ease',
@@ -760,7 +684,7 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                             fontSize: '0.64rem',
                             fontWeight: 700,
                             letterSpacing: '0.12em',
-                            color: active ? '#a69b8b' : '#6b6259',
+                            color: active ? '#B8D6FF' : 'var(--iv-muted-ink, #30466B)',
                           }}
                         >
                           {tab.num}
@@ -773,14 +697,14 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                             style={{
                               display: 'block',
                               fontSize: '0.7rem',
-                              color: active ? 'rgba(242, 237, 228, 0.7)' : '#6b6259',
+                              color: active ? 'rgba(255, 255, 255, 0.7)' : 'var(--iv-muted-ink, #30466B)',
                             }}
                           >
                             {tab.short}
                           </small>
                         </div>
                       </div>
-                      <span style={{ fontSize: '0.8rem', color: active ? '#a69b8b' : '#6b6259' }}>
+                      <span style={{ fontSize: '0.8rem', color: active ? '#B8D6FF' : 'var(--iv-muted-ink, #30466B)' }}>
                         {active ? '●' : '↗'}
                       </span>
                     </button>
@@ -792,7 +716,7 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
         </div>
       </header>
 
-      {/* ===== 2. SECTION OUTILS SUR FOND CRÈME CHAUD (#f2ede4) & CARTES PAPIER (#fbf8f2) ===== */}
+      {/* ===== 2. SECTION OUTILS SUR FOND CRÈME CHAUD (var(--iv-paper, #FFFFFF)) & CARTES PAPIER (var(--iv-surface, #EDF6FF)) ===== */}
       <section
         id="tools-workspace"
         aria-labelledby="active-tool-heading"
@@ -809,7 +733,7 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                   fontWeight: 700,
                   letterSpacing: '0.16em',
                   textTransform: 'uppercase',
-                  color: '#6b6259',
+                  color: 'var(--iv-muted-ink, #30466B)',
                   marginBottom: '0.45rem',
                 }}
               >
@@ -819,19 +743,19 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                 id="active-tool-heading"
                 style={{
                   margin: 0,
-                  fontFamily: activeFontObj.family,
-                  fontWeight: activeFontObj.weight,
+                  fontFamily: TOOL_DISPLAY_FONT,
+                  fontWeight: 500,
                   fontSize: 'clamp(1.85rem, 3.4vw, 3.1rem)',
                   lineHeight: 0.98,
                   textTransform: 'uppercase',
-                  color: '#14120f',
+                  color: 'var(--iv-ink, #071E47)',
                 }}
               >
                 {activeTabInfo.label}
               </h2>
             </div>
 
-            {/* Onglets pilules sur fond papier #fbf8f2 */}
+            {/* Onglets pilules sur fond papier var(--iv-surface, #EDF6FF) */}
             <div
               role="tablist"
               aria-label={isAr ? 'الأدوات التفاعلية' : 'Outils interactifs'}
@@ -849,9 +773,9 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                     style={{
                       padding: '0.58rem 1rem',
                       borderRadius: '999px',
-                      border: active ? '1px solid #14120f' : '1px solid transparent',
-                      background: active ? '#14120f' : 'transparent',
-                      color: active ? '#f2ede4' : '#14120f',
+                      border: active ? '1px solid var(--iv-accent, #0554F9)' : '1px solid transparent',
+                      background: active ? 'var(--iv-accent, #0554F9)' : 'transparent',
+                      color: active ? 'var(--iv-paper, #FFFFFF)' : 'var(--iv-ink, #071E47)',
                       fontSize: '0.64rem',
                       fontWeight: 700,
                       letterSpacing: '0.1em',
@@ -860,7 +784,7 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                       transition: 'all 0.2s ease',
                     }}
                   >
-                    <span style={{ color: active ? '#a69b8b' : '#6b6259', marginInlineEnd: '0.35rem' }}>
+                    <span style={{ color: active ? '#B8D6FF' : 'var(--iv-muted-ink, #30466B)', marginInlineEnd: '0.35rem' }}>
                       {tab.num}
                     </span>
                     {tab.label}
@@ -877,9 +801,9 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                 style={{
                   padding: 'clamp(1.35rem, 2.5vw, 2.2rem)',
                   borderRadius: '1.15rem',
-                  background: '#fbf8f2',
-                  color: '#14120f',
-                  border: '1px solid rgba(20, 18, 15, 0.14)',
+                  background: 'var(--iv-surface, #EDF6FF)',
+                  color: 'var(--iv-ink, #071E47)',
+                  border: '1px solid rgba(7, 30, 71, 0.14)',
                   display: 'grid',
                   gap: '1.35rem',
                 }}
@@ -889,7 +813,7 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                     key={item.id}
                     style={{
                       paddingBottom: '1.25rem',
-                      borderBottom: '1px solid rgba(20, 18, 15, 0.1)',
+                      borderBottom: '1px solid rgba(7, 30, 71, 0.1)',
                     }}
                   >
                     <span
@@ -898,14 +822,14 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                         fontSize: '0.65rem',
                         fontWeight: 700,
                         letterSpacing: '0.14em',
-                        color: '#6b6259',
+                        color: 'var(--iv-muted-ink, #30466B)',
                         textTransform: 'uppercase',
                         marginBottom: '0.35rem',
                       }}
                     >
                       {item.label}
                     </span>
-                    <p style={{ margin: '0 0 0.75rem', fontWeight: 700, fontSize: '1rem', color: '#14120f' }}>
+                    <p style={{ margin: '0 0 0.75rem', fontWeight: 700, fontSize: '1rem', color: 'var(--iv-ink, #071E47)' }}>
                       {item.q}
                     </p>
                     <div style={{ display: 'grid', gap: '0.5rem' }}>
@@ -926,10 +850,10 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                               padding: '0.8rem 1rem',
                               borderRadius: '0.7rem',
                               border: selected
-                                ? '1px solid #14120f'
-                                : '1px solid rgba(20, 18, 15, 0.14)',
-                              background: selected ? '#14120f' : '#f2ede4',
-                              color: selected ? '#f2ede4' : '#14120f',
+                                ? '1px solid var(--iv-accent, #0554F9)'
+                                : '1px solid rgba(7, 30, 71, 0.14)',
+                              background: selected ? 'var(--iv-accent, #0554F9)' : 'var(--iv-paper, #FFFFFF)',
+                              color: selected ? 'var(--iv-paper, #FFFFFF)' : 'var(--iv-ink, #071E47)',
                               fontSize: '0.88rem',
                               fontWeight: selected ? 600 : 500,
                               textAlign: isAr ? 'right' : 'left',
@@ -937,7 +861,7 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                             }}
                           >
                             <span>{opt.label}</span>
-                            <b style={{ fontSize: '0.75rem', color: selected ? '#a69b8b' : '#6b6259' }}>
+                            <b style={{ fontSize: '0.75rem', color: selected ? 'var(--iv-paper, #FFFFFF)' : 'var(--iv-muted-ink, #30466B)' }}>
                               +{opt.score} pts
                             </b>
                           </button>
@@ -954,32 +878,32 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                     display: 'inline-block',
                     padding: '0.3rem 0.7rem',
                     borderRadius: '999px',
-                    border: '1px solid rgba(242, 237, 228, 0.25)',
+                    border: '1px solid rgba(255, 255, 255, 0.25)',
                     fontSize: '0.62rem',
                     fontWeight: 700,
                     letterSpacing: '0.12em',
                     textTransform: 'uppercase',
-                    color: '#a69b8b',
+                    color: 'var(--iv-accent, #0554F9)',
                   }}
                 >
                   {diagLevel.badge}
                 </span>
                 <div
                   style={{
-                    fontFamily: activeFontObj.family,
+                    fontFamily: TOOL_DISPLAY_FONT,
                     fontSize: 'clamp(3.4rem, 6vw, 5.2rem)',
                     lineHeight: 0.95,
                     margin: '1rem 0 0.5rem',
-                    color: '#f2ede4',
+                    color: 'var(--iv-paper, #FFFFFF)',
                   }}
                 >
                   {diagScore}
-                  <span style={{ fontSize: '1.5rem', color: '#a69b8b' }}>/100</span>
+                  <span style={{ fontSize: '1.5rem', color: 'var(--iv-accent, #0554F9)' }}>/100</span>
                 </div>
-                <h3 style={{ margin: '0 0 0.75rem', fontSize: '1.35rem', color: '#f2ede4' }}>
+                <h3 style={{ margin: '0 0 0.75rem', fontSize: '1.35rem', color: 'var(--iv-paper, #FFFFFF)' }}>
                   {diagLevel.title}
                 </h3>
-                <p style={{ margin: '0 0 1.5rem', color: 'rgba(242, 237, 228, 0.76)', fontSize: '0.9rem', lineHeight: 1.6 }}>
+                <p style={{ margin: '0 0 1.5rem', color: 'rgba(255, 255, 255, 0.76)', fontSize: '0.9rem', lineHeight: 1.6 }}>
                   {diagLevel.advice}
                 </p>
 
@@ -987,7 +911,7 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                   <a
                     href="/#/devis"
                     className="web-quote-submit"
-                    style={{ background: '#f2ede4', color: '#14120f', textDecoration: 'none', justifyContent: 'center' }}
+                    style={{ background: 'var(--iv-paper, #FFFFFF)', color: 'var(--iv-ink, #071E47)', textDecoration: 'none', justifyContent: 'center' }}
                   >
                     {isAr ? 'اطلب خطة عمل مخصصة ↗' : 'Demander mon plan d’action ↗'}
                   </a>
@@ -1006,8 +930,8 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                       minHeight: '3.1rem',
                       padding: '0.75rem 1.2rem',
                       borderRadius: '999px',
-                      border: '1px solid rgba(242, 237, 228, 0.28)',
-                      color: '#f2ede4',
+                      border: '1px solid rgba(255, 255, 255, 0.28)',
+                      color: 'var(--iv-paper, #FFFFFF)',
                       textDecoration: 'none',
                       fontSize: '0.72rem',
                       fontWeight: 700,
@@ -1029,9 +953,9 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                 style={{
                   padding: 'clamp(1.35rem, 2.5vw, 2.2rem)',
                   borderRadius: '1.15rem',
-                  background: '#fbf8f2',
-                  color: '#14120f',
-                  border: '1px solid rgba(20, 18, 15, 0.14)',
+                  background: 'var(--iv-surface, #EDF6FF)',
+                  color: 'var(--iv-ink, #071E47)',
+                  border: '1px solid rgba(7, 30, 71, 0.14)',
                   display: 'grid',
                   gap: '1.4rem',
                 }}
@@ -1044,22 +968,22 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                       fontWeight: 700,
                       letterSpacing: '0.15em',
                       textTransform: 'uppercase',
-                      color: '#6b6259',
+                      color: 'var(--iv-muted-ink, #30466B)',
                     }}
                   >
                     {isAr ? 'محاكاة تأثير البطء وغياب التحويل' : 'Impact de la lenteur & du parcours client'}
                   </span>
-                  <h3 style={{ margin: '0.35rem 0 0.5rem', fontSize: '1.6rem', color: '#14120f' }}>
+                  <h3 style={{ margin: '0.35rem 0 0.5rem', fontSize: '1.6rem', color: 'var(--iv-ink, #071E47)' }}>
                     {isAr ? 'كم يكلفك موقع بطيء أو غير مقنع؟' : 'Combien vous coûte un site lent ou absent ?'}
                   </h3>
-                  <p style={{ margin: 0, color: '#554d44', fontSize: '0.92rem', lineHeight: 1.65 }}>
+                  <p style={{ margin: 0, color: 'var(--iv-muted-ink, #30466B)', fontSize: '0.92rem', lineHeight: 1.65 }}>
                     {isAr
                       ? 'حرك المؤشرات الثلاثة لتقدير عدد الزوار والطلبات التي تضيع شهرياً عندما يتجاوز وقت تحميل الصفحة ثانيتين على الهاتف.'
                       : 'Ajustez les 3 curseurs pour estimer le volume de visiteurs et de demandes perdues chaque mois lorsque votre page met trop de temps à charger sur mobile.'}
                   </p>
                 </div>
 
-                <label style={{ display: 'grid', gap: '0.45rem', fontWeight: 700, fontSize: '0.88rem', color: '#14120f' }}>
+                <label style={{ display: 'grid', gap: '0.45rem', fontWeight: 700, fontSize: '0.88rem', color: 'var(--iv-ink, #071E47)' }}>
                   <span>
                     {isAr
                       ? `عدد الزوار أو النقرات شهرياً : ${monthlyVisitors.toLocaleString('fr-DZ')}`
@@ -1072,11 +996,11 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                     step={500}
                     value={monthlyVisitors}
                     onChange={(e) => setMonthlyVisitors(Number(e.target.value))}
-                    style={{ accentColor: '#14120f', cursor: 'pointer' }}
+                    style={{ accentColor: 'var(--iv-ink, #071E47)', cursor: 'pointer' }}
                   />
                 </label>
 
-                <label style={{ display: 'grid', gap: '0.45rem', fontWeight: 700, fontSize: '0.88rem', color: '#14120f' }}>
+                <label style={{ display: 'grid', gap: '0.45rem', fontWeight: 700, fontSize: '0.88rem', color: 'var(--iv-ink, #071E47)' }}>
                   <span>
                     {isAr
                       ? `متوسط قيمة العميل أو الطلبية (د.ج) : ${avgDealValue.toLocaleString('fr-DZ')} DA`
@@ -1089,11 +1013,11 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                     step={1000}
                     value={avgDealValue}
                     onChange={(e) => setAvgDealValue(Number(e.target.value))}
-                    style={{ accentColor: '#14120f', cursor: 'pointer' }}
+                    style={{ accentColor: 'var(--iv-ink, #071E47)', cursor: 'pointer' }}
                   />
                 </label>
 
-                <label style={{ display: 'grid', gap: '0.45rem', fontWeight: 700, fontSize: '0.88rem', color: '#14120f' }}>
+                <label style={{ display: 'grid', gap: '0.45rem', fontWeight: 700, fontSize: '0.88rem', color: 'var(--iv-ink, #071E47)' }}>
                   <span>
                     {isAr
                       ? `مدة تحميل الموقع أو صعوبة الوصول للعرض : ${loadSeconds} ثوانٍ`
@@ -1106,7 +1030,7 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                     step={1}
                     value={loadSeconds}
                     onChange={(e) => setLoadSeconds(Number(e.target.value))}
-                    style={{ accentColor: '#14120f', cursor: 'pointer' }}
+                    style={{ accentColor: 'var(--iv-ink, #071E47)', cursor: 'pointer' }}
                   />
                 </label>
 
@@ -1114,9 +1038,9 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                   style={{
                     padding: '1.15rem',
                     borderRadius: '0.85rem',
-                    background: '#f2ede4',
-                    color: '#14120f',
-                    border: '1px solid rgba(20, 18, 15, 0.14)',
+                    background: 'var(--iv-paper, #FFFFFF)',
+                    color: 'var(--iv-ink, #071E47)',
+                    border: '1px solid rgba(7, 30, 71, 0.14)',
                     fontSize: '0.86rem',
                     lineHeight: 1.6,
                   }}
@@ -1132,60 +1056,60 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                 style={{
                   padding: '2rem',
                   borderRadius: '1.15rem',
-                  background: '#14120f',
-                  color: '#f2ede4',
+                  background: 'var(--iv-ink, #071E47)',
+                  color: 'var(--iv-paper, #FFFFFF)',
                   display: 'grid',
                   gap: '1.2rem',
                 }}
               >
                 <div>
-                  <span style={{ fontSize: '0.64rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#a69b8b', fontWeight: 700 }}>
+                  <span style={{ fontSize: '0.64rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--iv-accent, #0554F9)', fontWeight: 700 }}>
                     {isAr ? 'تقدير الفرص الضائعة شهرياً' : 'Estimation mensuelle des pertes'}
                   </span>
                   <div
                     style={{
-                      fontFamily: activeFontObj.family,
+                      fontFamily: TOOL_DISPLAY_FONT,
                       fontSize: 'clamp(2.2rem, 4.2vw, 3.4rem)',
                       lineHeight: 1.05,
                       marginTop: '0.45rem',
-                      color: '#f2ede4',
+                      color: 'var(--iv-paper, #FFFFFF)',
                     }}
                   >
                     {lossStats.missedRevenueMonth.toLocaleString('fr-DZ')} DA
-                    <small style={{ display: 'block', fontSize: '0.78rem', color: 'rgba(242, 237, 228, 0.65)', fontFamily: 'Jost, sans-serif', marginTop: '0.3rem' }}>
+                    <small style={{ display: 'block', fontSize: '0.78rem', color: 'rgba(255, 255, 255, 0.65)', fontFamily: "DM Sans, 'Noto Kufi Arabic', sans-serif", marginTop: '0.3rem' }}>
                       {isAr ? 'فرص مبيعات غير مستغلة شهرياً (تقديري)' : 'Potentiel de chiffre d’affaires non capté / mois'}
                     </small>
                   </div>
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
-                  <div style={{ padding: '0.9rem', borderRadius: '0.75rem', border: '1px solid rgba(242,237,228,0.14)' }}>
-                    <strong style={{ display: 'block', fontSize: '1.4rem', color: '#f2ede4' }}>
+                  <div style={{ padding: '0.9rem', borderRadius: '0.75rem', border: '1px solid rgba(255,255,255,0.14)' }}>
+                    <strong style={{ display: 'block', fontSize: '1.4rem', color: 'var(--iv-paper, #FFFFFF)' }}>
                       -{lossStats.dropPercent}%
                     </strong>
-                    <small style={{ color: 'rgba(242,237,228,0.68)', fontSize: '0.75rem' }}>
+                    <small style={{ color: 'rgba(255,255,255,0.68)', fontSize: '0.75rem' }}>
                       {isAr ? `(${lossStats.lostVisitors} زائر يغادر مبكراً)` : `(${lossStats.lostVisitors} visiteurs perdus / mois)`}
                     </small>
                   </div>
-                  <div style={{ padding: '0.9rem', borderRadius: '0.75rem', border: '1px solid rgba(242,237,228,0.14)' }}>
-                    <strong style={{ display: 'block', fontSize: '1.4rem', color: '#f2ede4' }}>
+                  <div style={{ padding: '0.9rem', borderRadius: '0.75rem', border: '1px solid rgba(255,255,255,0.14)' }}>
+                    <strong style={{ display: 'block', fontSize: '1.4rem', color: 'var(--iv-paper, #FFFFFF)' }}>
                       ~{lossStats.missedLeads}
                     </strong>
-                    <small style={{ color: 'rgba(242,237,228,0.68)', fontSize: '0.75rem' }}>
+                    <small style={{ color: 'rgba(255,255,255,0.68)', fontSize: '0.75rem' }}>
                       {isAr ? 'طلبات تواصل ضائعة شهرياً' : 'Demandes de devis manquées / mois'}
                     </small>
                   </div>
                 </div>
 
-                <div style={{ padding: '0.9rem 1rem', borderRadius: '0.75rem', background: 'rgba(242,237,228,0.06)', fontSize: '0.82rem' }}>
+                <div style={{ padding: '0.9rem 1rem', borderRadius: '0.75rem', background: 'rgba(255,255,255,0.06)', fontSize: '0.82rem' }}>
                   ⏱ {isAr ? `منذ فتحك لهذه الصفحة (${elapsedSeconds} ثانية)، يقدر الهدر التراكمي بنحو ` : `Depuis votre arrivée sur cette page (${elapsedSeconds}s), l’écart cumulé simulé représente `}
-                  <strong style={{ color: '#a69b8b' }}>{lossStats.realtimeLostDA.toLocaleString('fr-DZ')} DA</strong>.
+                  <strong style={{ color: 'var(--iv-accent, #0554F9)' }}>{lossStats.realtimeLostDA.toLocaleString('fr-DZ')} DA</strong>.
                 </div>
 
                 <a
                   href="/#/devis?service=site-web"
                   className="web-quote-submit"
-                  style={{ background: '#f2ede4', color: '#14120f', textDecoration: 'none', justifyContent: 'center' }}
+                  style={{ background: 'var(--iv-paper, #FFFFFF)', color: 'var(--iv-ink, #071E47)', textDecoration: 'none', justifyContent: 'center' }}
                 >
                   {isAr ? 'أصلح مسار موقعي الآن ↗' : 'Optimiser mon site & ma conversion ↗'}
                 </a>
@@ -1200,15 +1124,15 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                 style={{
                   padding: 'clamp(1.35rem, 2.5vw, 2.2rem)',
                   borderRadius: '1.15rem',
-                  background: '#fbf8f2',
-                  color: '#14120f',
-                  border: '1px solid rgba(20, 18, 15, 0.14)',
+                  background: 'var(--iv-surface, #EDF6FF)',
+                  color: 'var(--iv-ink, #071E47)',
+                  border: '1px solid rgba(7, 30, 71, 0.14)',
                   display: 'grid',
                   gap: '1.25rem',
                 }}
               >
                 <div className="web-quote-row">
-                  <label style={{ display: 'grid', gap: '0.45rem', fontWeight: 700, fontSize: '0.84rem', color: '#14120f' }}>
+                  <label style={{ display: 'grid', gap: '0.45rem', fontWeight: 700, fontSize: '0.84rem', color: 'var(--iv-ink, #071E47)' }}>
                     <span>{isAr ? 'رابط موقعك الحالي (اختياري)' : 'URL de votre site web (optionnel)'}</span>
                     <input
                       type="url"
@@ -1219,13 +1143,13 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                         minHeight: '3rem',
                         padding: '0.75rem 0.9rem',
                         borderRadius: '0.75rem',
-                        border: '1px solid rgba(20, 18, 15, 0.16)',
+                        border: '1px solid rgba(7, 30, 71, 0.16)',
                         background: '#ffffff',
-                        color: '#14120f',
+                        color: 'var(--iv-ink, #071E47)',
                       }}
                     />
                   </label>
-                  <label style={{ display: 'grid', gap: '0.45rem', fontWeight: 700, fontSize: '0.84rem', color: '#14120f' }}>
+                  <label style={{ display: 'grid', gap: '0.45rem', fontWeight: 700, fontSize: '0.84rem', color: 'var(--iv-ink, #071E47)' }}>
                     <span>{isAr ? 'مجال النشاط والولايات المستهدفة' : 'Secteur & wilayas ciblées'}</span>
                     <input
                       type="text"
@@ -1236,15 +1160,15 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                         minHeight: '3rem',
                         padding: '0.75rem 0.9rem',
                         borderRadius: '0.75rem',
-                        border: '1px solid rgba(20, 18, 15, 0.16)',
+                        border: '1px solid rgba(7, 30, 71, 0.16)',
                         background: '#ffffff',
-                        color: '#14120f',
+                        color: 'var(--iv-ink, #071E47)',
                       }}
                     />
                   </label>
                 </div>
 
-                <p style={{ margin: '0.2rem 0', fontWeight: 700, fontSize: '0.95rem', color: '#14120f' }}>
+                <p style={{ margin: '0.2rem 0', fontWeight: 700, fontSize: '0.95rem', color: 'var(--iv-ink, #071E47)' }}>
                   {isAr
                     ? 'حدد العناصر المتوفرة حالياً في موقعك لحساب جاهزية SEO :'
                     : 'Cochez les éléments déjà en place sur votre site pour calculer votre score SEO :'}
@@ -1263,9 +1187,9 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                           gap: '0.8rem',
                           padding: '0.8rem 1rem',
                           borderRadius: '0.7rem',
-                          border: checked ? '1px solid #14120f' : '1px solid rgba(20, 18, 15, 0.14)',
-                          background: checked ? '#14120f' : '#f2ede4',
-                          color: checked ? '#f2ede4' : '#14120f',
+                          border: checked ? '1px solid var(--iv-accent, #0554F9)' : '1px solid rgba(7, 30, 71, 0.14)',
+                          background: checked ? 'var(--iv-accent, #0554F9)' : 'var(--iv-paper, #FFFFFF)',
+                          color: checked ? 'var(--iv-paper, #FFFFFF)' : 'var(--iv-ink, #071E47)',
                           cursor: 'pointer',
                         }}
                       >
@@ -1276,11 +1200,11 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                             onChange={() =>
                               setSeoChecks((prev) => ({ ...prev, [item.id]: !prev[item.id] }))
                             }
-                            style={{ width: '1.05rem', height: '1.05rem', accentColor: '#a69b8b' }}
+                            style={{ width: '1.05rem', height: '1.05rem', accentColor: 'var(--iv-accent, #0554F9)' }}
                           />
                           {item.title}
                         </span>
-                        <small style={{ fontWeight: 700, color: checked ? '#a69b8b' : '#6b6259' }}>+{item.weight}%</small>
+                        <small style={{ fontWeight: 700, color: checked ? 'var(--iv-accent, #0554F9)' : 'var(--iv-muted-ink, #30466B)' }}>+{item.weight}%</small>
                       </label>
                     );
                   })}
@@ -1291,20 +1215,20 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                 style={{
                   padding: '2rem',
                   borderRadius: '1.15rem',
-                  background: '#14120f',
-                  color: '#f2ede4',
+                  background: 'var(--iv-ink, #071E47)',
+                  color: 'var(--iv-paper, #FFFFFF)',
                   display: 'grid',
                   gap: '1.1rem',
                   alignContent: 'start',
                 }}
               >
-                <span style={{ fontSize: '0.64rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#a69b8b', fontWeight: 700 }}>
+                <span style={{ fontSize: '0.64rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--iv-accent, #0554F9)', fontWeight: 700 }}>
                   {isAr ? 'مؤشر جاهزية الظهور في جوجل' : 'Indice de visibilité SEO Algérie'}
                 </span>
-                <div style={{ fontFamily: activeFontObj.family, fontSize: '4.2rem', lineHeight: 1, color: '#f2ede4' }}>
+                <div style={{ fontFamily: TOOL_DISPLAY_FONT, fontSize: '4.2rem', lineHeight: 1, color: 'var(--iv-paper, #FFFFFF)' }}>
                   {seoScore}%
                 </div>
-                <p style={{ margin: 0, color: 'rgba(242,237,228,0.76)', fontSize: '0.9rem', lineHeight: 1.6 }}>
+                <p style={{ margin: 0, color: 'rgba(255,255,255,0.76)', fontSize: '0.9rem', lineHeight: 1.6 }}>
                   {seoScore < 60
                     ? isAr
                       ? 'موقعك يفتقد لركائز أساسية تمنعه من الظهور في الصفحات الأولى على جوجل في الجزائر.'
@@ -1323,13 +1247,13 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                   target="_blank"
                   rel="noopener noreferrer"
                   className="web-quote-submit"
-                  style={{ background: '#f2ede4', color: '#14120f', textDecoration: 'none', justifyContent: 'center' }}
+                  style={{ background: 'var(--iv-paper, #FFFFFF)', color: 'var(--iv-ink, #071E47)', textDecoration: 'none', justifyContent: 'center' }}
                 >
                   {isAr ? 'اطلب تدقيق SEO مجاني من الفريق ↗' : 'Recevoir mon audit SEO par WhatsApp ↗'}
                 </a>
                 <a
                   href="/choisir-seo-google-ads-meta-algerie.html"
-                  style={{ color: '#a69b8b', fontSize: '0.8rem', textDecoration: 'underline' }}
+                  style={{ color: 'var(--iv-accent, #0554F9)', fontSize: '0.8rem', textDecoration: 'underline' }}
                 >
                   {isAr ? 'اقرأ الدليل: كيف تختار بين SEO وGoogle Ads؟ ↗' : 'Lire notre guide : choisir entre SEO, Google Ads et Meta Ads ↗'}
                 </a>
@@ -1344,9 +1268,9 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                 style={{
                   padding: 'clamp(1.35rem, 2.5vw, 2.2rem)',
                   borderRadius: '1.15rem',
-                  background: '#fbf8f2',
-                  color: '#14120f',
-                  border: '1px solid rgba(20, 18, 15, 0.14)',
+                  background: 'var(--iv-surface, #EDF6FF)',
+                  color: 'var(--iv-ink, #071E47)',
+                  border: '1px solid rgba(7, 30, 71, 0.14)',
                   display: 'grid',
                   gap: '1.35rem',
                 }}
@@ -1359,12 +1283,12 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                       fontWeight: 700,
                       letterSpacing: '0.15em',
                       textTransform: 'uppercase',
-                      color: '#6b6259',
+                      color: 'var(--iv-muted-ink, #30466B)',
                     }}
                   >
                     {isAr ? 'مصمم بنية الموقع' : 'Configurateur d’architecture web'}
                   </span>
-                  <h3 style={{ margin: '0.3rem 0 0', fontSize: '1.65rem', color: '#14120f' }}>
+                  <h3 style={{ margin: '0.3rem 0 0', fontSize: '1.65rem', color: 'var(--iv-ink, #071E47)' }}>
                     {isAr ? 'ما هو الهدف الأساسي لموقعك القادم؟' : 'Quel est l’objectif principal de votre futur site ?'}
                   </h3>
                 </div>
@@ -1385,9 +1309,9 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                         style={{
                           padding: '0.85rem 1rem',
                           borderRadius: '0.7rem',
-                          border: active ? '1px solid #14120f' : '1px solid rgba(20,18,15,0.15)',
-                          background: active ? '#14120f' : '#f2ede4',
-                          color: active ? '#f2ede4' : '#14120f',
+                          border: active ? '1px solid var(--iv-accent, #0554F9)' : '1px solid rgba(7,30,71,0.15)',
+                          background: active ? 'var(--iv-accent, #0554F9)' : 'var(--iv-paper, #FFFFFF)',
+                          color: active ? 'var(--iv-paper, #FFFFFF)' : 'var(--iv-ink, #071E47)',
                           fontWeight: 700,
                           fontSize: '0.86rem',
                           cursor: 'pointer',
@@ -1400,7 +1324,7 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                 </div>
 
                 <div className="web-quote-row">
-                  <label style={{ display: 'grid', gap: '0.45rem', fontWeight: 700, fontSize: '0.84rem', color: '#14120f' }}>
+                  <label style={{ display: 'grid', gap: '0.45rem', fontWeight: 700, fontSize: '0.84rem', color: 'var(--iv-ink, #071E47)' }}>
                     <span>{isAr ? 'الحجم التقديري للصفحات' : 'Volume de pages estimé'}</span>
                     <select
                       value={webPages}
@@ -1409,9 +1333,9 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                         minHeight: '3rem',
                         padding: '0.75rem 0.9rem',
                         borderRadius: '0.75rem',
-                        border: '1px solid rgba(20, 18, 15, 0.16)',
+                        border: '1px solid rgba(7, 30, 71, 0.16)',
                         background: '#ffffff',
-                        color: '#14120f',
+                        color: 'var(--iv-ink, #071E47)',
                       }}
                     >
                       <option value="1-3">{isAr ? '1 إلى 3 صفحات مركزة' : '1 à 3 pages ciblées'}</option>
@@ -1419,7 +1343,7 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                       <option value="8+">{isAr ? '8 صفحات فأكثر / كتالوج' : '8+ pages ou catalogue complet'}</option>
                     </select>
                   </label>
-                  <label style={{ display: 'grid', gap: '0.45rem', fontWeight: 700, fontSize: '0.84rem', color: '#14120f' }}>
+                  <label style={{ display: 'grid', gap: '0.45rem', fontWeight: 700, fontSize: '0.84rem', color: 'var(--iv-ink, #071E47)' }}>
                     <span>{isAr ? 'اللغات المطلوبة' : 'Langues du site'}</span>
                     <select
                       value={webBilingual ? 'fr-ar' : 'fr'}
@@ -1428,9 +1352,9 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                         minHeight: '3rem',
                         padding: '0.75rem 0.9rem',
                         borderRadius: '0.75rem',
-                        border: '1px solid rgba(20, 18, 15, 0.16)',
+                        border: '1px solid rgba(7, 30, 71, 0.16)',
                         background: '#ffffff',
-                        color: '#14120f',
+                        color: 'var(--iv-ink, #071E47)',
                       }}
                     >
                       <option value="fr-ar">{isAr ? 'ثنائي اللغة (فرنسي + عربي RTL)' : 'Bilingue Français + Arabe (RTL)'}</option>
@@ -1440,7 +1364,7 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                 </div>
 
                 <div>
-                  <span style={{ display: 'block', fontWeight: 700, fontSize: '0.85rem', marginBottom: '0.55rem', color: '#14120f' }}>
+                  <span style={{ display: 'block', fontWeight: 700, fontSize: '0.85rem', marginBottom: '0.55rem', color: 'var(--iv-ink, #071E47)' }}>
                     {isAr ? 'الوظائف المطلوبة في الموقع :' : 'Fonctionnalités souhaitées :'}
                   </span>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
@@ -1459,9 +1383,9 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                           style={{
                             padding: '0.55rem 0.9rem',
                             borderRadius: '999px',
-                            border: active ? '1px solid #14120f' : '1px solid rgba(20,18,15,0.18)',
-                            background: active ? '#14120f' : '#f2ede4',
-                            color: active ? '#f2ede4' : '#14120f',
+                            border: active ? '1px solid var(--iv-accent, #0554F9)' : '1px solid rgba(7,30,71,0.18)',
+                            background: active ? 'var(--iv-accent, #0554F9)' : 'var(--iv-paper, #FFFFFF)',
+                            color: active ? 'var(--iv-paper, #FFFFFF)' : 'var(--iv-ink, #071E47)',
                             fontSize: '0.8rem',
                             fontWeight: 600,
                             cursor: 'pointer',
@@ -1480,22 +1404,22 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                 style={{
                   padding: '2rem',
                   borderRadius: '1.15rem',
-                  background: '#14120f',
-                  color: '#f2ede4',
+                  background: 'var(--iv-ink, #071E47)',
+                  color: 'var(--iv-paper, #FFFFFF)',
                   display: 'grid',
                   gap: '1rem',
                 }}
               >
-                <span style={{ fontSize: '0.64rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#a69b8b', fontWeight: 700 }}>
+                <span style={{ fontSize: '0.64rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--iv-accent, #0554F9)', fontWeight: 700 }}>
                   {isAr ? 'التوصية المناسبة لمشروعك' : 'Architecture recommandée'}
                 </span>
-                <h3 style={{ margin: 0, fontSize: '1.5rem', color: '#f2ede4' }}>{webRecommendation.title}</h3>
-                <p style={{ margin: 0, color: 'rgba(242,237,228,0.75)', fontSize: '0.88rem', lineHeight: 1.6 }}>
+                <h3 style={{ margin: 0, fontSize: '1.5rem', color: 'var(--iv-paper, #FFFFFF)' }}>{webRecommendation.title}</h3>
+                <p style={{ margin: 0, color: 'rgba(255,255,255,0.75)', fontSize: '0.88rem', lineHeight: 1.6 }}>
                   {webRecommendation.subtitle}
                 </p>
 
-                <div style={{ borderTop: '1px solid rgba(242,237,228,0.14)', paddingTop: '0.9rem' }}>
-                  <strong style={{ display: 'block', fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#a69b8b', marginBottom: '0.5rem' }}>
+                <div style={{ borderTop: '1px solid rgba(255,255,255,0.14)', paddingTop: '0.9rem' }}>
+                  <strong style={{ display: 'block', fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--iv-accent, #0554F9)', marginBottom: '0.5rem' }}>
                     {isAr ? 'الهيكلة المقترحة :' : 'Structure conseillée :'}
                   </strong>
                   <ul style={{ margin: 0, paddingInlineStart: '1.1rem', display: 'grid', gap: '0.35rem', fontSize: '0.85rem' }}>
@@ -1506,14 +1430,14 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                   </ul>
                 </div>
 
-                <div style={{ fontSize: '0.82rem', color: 'rgba(242,237,228,0.75)' }}>
+                <div style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.75)' }}>
                   <strong>{isAr ? 'المدة التقديرية :' : 'Délai indicatif :'}</strong> {webRecommendation.timeline}
                 </div>
 
                 <a
                   href="/#/devis?service=site-web"
                   className="web-quote-submit"
-                  style={{ background: '#f2ede4', color: '#14120f', textDecoration: 'none', justifyContent: 'center' }}
+                  style={{ background: 'var(--iv-paper, #FFFFFF)', color: 'var(--iv-ink, #071E47)', textDecoration: 'none', justifyContent: 'center' }}
                 >
                   {isAr ? 'أرسل هذا التصور لطلب عرض سعر ↗' : 'Demander un devis pour ce site ↗'}
                 </a>
@@ -1528,9 +1452,9 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                 style={{
                   padding: 'clamp(1.35rem, 2.5vw, 2.2rem)',
                   borderRadius: '1.15rem',
-                  background: '#fbf8f2',
-                  color: '#14120f',
-                  border: '1px solid rgba(20, 18, 15, 0.14)',
+                  background: 'var(--iv-surface, #EDF6FF)',
+                  color: 'var(--iv-ink, #071E47)',
+                  border: '1px solid rgba(7, 30, 71, 0.14)',
                   display: 'grid',
                   gap: '1.35rem',
                 }}
@@ -1543,12 +1467,12 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                       fontWeight: 700,
                       letterSpacing: '0.15em',
                       textTransform: 'uppercase',
-                      color: '#6b6259',
+                      color: 'var(--iv-muted-ink, #30466B)',
                     }}
                   >
                     {isAr ? 'مُجمّع نطاق المشروع' : 'Configurateur de périmètre'}
                   </span>
-                  <h3 style={{ margin: '0.3rem 0 0', fontSize: '1.65rem', color: '#14120f' }}>
+                  <h3 style={{ margin: '0.3rem 0 0', fontSize: '1.65rem', color: 'var(--iv-ink, #071E47)' }}>
                     {isAr ? 'اختر الأقطاب التي يحتاجها مشروعك' : 'Sélectionnez les pôles à activer pour votre marque'}
                   </h3>
                 </div>
@@ -1563,25 +1487,25 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                         style={{
                           padding: '1rem 1.15rem',
                           borderRadius: '0.85rem',
-                          border: selected ? '1px solid #14120f' : '1px solid rgba(20,18,15,0.14)',
-                          background: selected ? '#14120f' : '#f2ede4',
-                          color: selected ? '#f2ede4' : '#14120f',
+                          border: selected ? '1px solid var(--iv-accent, #0554F9)' : '1px solid rgba(7,30,71,0.14)',
+                          background: selected ? 'var(--iv-accent, #0554F9)' : 'var(--iv-paper, #FFFFFF)',
+                          color: selected ? 'var(--iv-paper, #FFFFFF)' : 'var(--iv-ink, #071E47)',
                           cursor: 'pointer',
                           transition: 'all 0.2s ease',
                         }}
                       >
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
-                          <span style={{ fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.14em', color: selected ? '#a69b8b' : '#6b6259' }}>
+                          <span style={{ fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.14em', color: selected ? 'var(--iv-paper, #FFFFFF)' : 'var(--iv-muted-ink, #30466B)' }}>
                             {pole.tag}
                           </span>
-                          <strong style={{ fontSize: '0.78rem', color: selected ? '#a69b8b' : '#6b6259' }}>
+                          <strong style={{ fontSize: '0.78rem', color: selected ? 'var(--iv-paper, #FFFFFF)' : 'var(--iv-muted-ink, #30466B)' }}>
                             {selected ? (isAr ? '✓ مضاف' : '✓ Inclus') : isAr ? '+ إضافة' : '+ Ajouter'}
                           </strong>
                         </div>
-                        <h4 style={{ margin: '0.25rem 0 0.45rem', fontSize: '1.15rem', color: selected ? '#f2ede4' : '#14120f' }}>
+                        <h4 style={{ margin: '0.25rem 0 0.45rem', fontSize: '1.15rem', color: selected ? 'var(--iv-paper, #FFFFFF)' : 'var(--iv-ink, #071E47)' }}>
                           {pole.title}
                         </h4>
-                        <ul style={{ margin: 0, paddingInlineStart: '1.1rem', fontSize: '0.82rem', color: selected ? 'rgba(242,237,228,0.78)' : '#554d44' }}>
+                        <ul style={{ margin: 0, paddingInlineStart: '1.1rem', fontSize: '0.82rem', color: selected ? 'rgba(255,255,255,0.78)' : 'var(--iv-muted-ink, #30466B)' }}>
                           {pole.deliverables.map((d) => (
                             <li key={d}>{d}</li>
                           ))}
@@ -1592,7 +1516,7 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                 </div>
 
                 <div>
-                  <span style={{ display: 'block', fontWeight: 700, fontSize: '0.85rem', marginBottom: '0.5rem', color: '#14120f' }}>
+                  <span style={{ display: 'block', fontWeight: 700, fontSize: '0.85rem', marginBottom: '0.5rem', color: 'var(--iv-ink, #071E47)' }}>
                     {isAr ? 'وتيرة المرافقة المطلوبة :' : 'Rythme d’accompagnement souhaité :'}
                   </span>
                   <div className="iv-tools-cadence">
@@ -1610,9 +1534,9 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                           style={{
                             padding: '0.75rem 0.6rem',
                             borderRadius: '0.65rem',
-                            border: active ? '1px solid #14120f' : '1px solid rgba(20,18,15,0.14)',
-                            background: active ? '#14120f' : '#f2ede4',
-                            color: active ? '#f2ede4' : '#14120f',
+                            border: active ? '1px solid var(--iv-accent, #0554F9)' : '1px solid rgba(7,30,71,0.14)',
+                            background: active ? 'var(--iv-accent, #0554F9)' : 'var(--iv-paper, #FFFFFF)',
+                            color: active ? 'var(--iv-paper, #FFFFFF)' : 'var(--iv-ink, #071E47)',
                             fontSize: '0.8rem',
                             fontWeight: 700,
                             cursor: 'pointer',
@@ -1630,36 +1554,36 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                 style={{
                   padding: '2rem',
                   borderRadius: '1.15rem',
-                  background: '#14120f',
-                  color: '#f2ede4',
+                  background: 'var(--iv-ink, #071E47)',
+                  color: 'var(--iv-paper, #FFFFFF)',
                   display: 'grid',
                   gap: '1.1rem',
                   alignContent: 'start',
                 }}
               >
-                <span style={{ fontSize: '0.64rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#a69b8b', fontWeight: 700 }}>
+                <span style={{ fontSize: '0.64rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--iv-accent, #0554F9)', fontWeight: 700 }}>
                   {isAr ? 'ملخص نطاق مشروعك' : 'Synthèse de votre configuration'}
                 </span>
-                <h3 style={{ margin: 0, fontSize: '1.45rem', color: '#f2ede4' }}>
+                <h3 style={{ margin: 0, fontSize: '1.45rem', color: 'var(--iv-paper, #FFFFFF)' }}>
                   {isAr
                     ? `${activePolesDetails.length} أقطاب مفعلة لمشروعك`
                     : `${activePolesDetails.length} pôle(s) sélectionné(s)`}
                 </h3>
 
-                <div style={{ display: 'grid', gap: '0.75rem', borderTop: '1px solid rgba(242,237,228,0.14)', paddingTop: '0.9rem' }}>
+                <div style={{ display: 'grid', gap: '0.75rem', borderTop: '1px solid rgba(255,255,255,0.14)', paddingTop: '0.9rem' }}>
                   {activePolesDetails.map((p) => (
                     <div key={p.id}>
-                      <strong style={{ display: 'block', fontSize: '0.92rem', color: '#f2ede4' }}>
+                      <strong style={{ display: 'block', fontSize: '0.92rem', color: 'var(--iv-paper, #FFFFFF)' }}>
                         • {p.title}
                       </strong>
-                      <small style={{ color: 'rgba(242,237,228,0.68)', fontSize: '0.78rem' }}>
+                      <small style={{ color: 'rgba(255,255,255,0.68)', fontSize: '0.78rem' }}>
                         {p.deliverables.join(' · ')}
                       </small>
                     </div>
                   ))}
                 </div>
 
-                <p style={{ margin: 0, fontSize: '0.82rem', color: 'rgba(242,237,228,0.72)', lineHeight: 1.55 }}>
+                <p style={{ margin: 0, fontSize: '0.82rem', color: 'rgba(255,255,255,0.72)', lineHeight: 1.55 }}>
                   {isAr
                     ? 'يتم تسعير كل مشروع بدقة بعد مراجعة أهدافك مع فريقنا، مع فصل واضح بين أتعاب الوكالة وميزانية الإعلانات الممولة.'
                     : 'Chaque devis est chiffré sur mesure selon votre volume de livrables, en séparant clairement les honoraires d’agence et le budget média payé aux plateformes.'}
@@ -1669,7 +1593,7 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                   <a
                     href={selectedPoles.length === 1 && selectedPoles[0] === 'web' ? '/#/devis?service=site-web' : '/#/devis'}
                     className="web-quote-submit"
-                    style={{ background: '#f2ede4', color: '#14120f', textDecoration: 'none', justifyContent: 'center' }}
+                    style={{ background: 'var(--iv-paper, #FFFFFF)', color: 'var(--iv-ink, #071E47)', textDecoration: 'none', justifyContent: 'center' }}
                   >
                     {isAr ? 'أكمل طلب عرض السعر ↗' : 'Valider et chiffrer mon devis ↗'}
                   </a>
@@ -1687,8 +1611,8 @@ const InteractiveToolsPage: React.FC<InteractiveToolsPageProps> = ({ language, i
                       justifyContent: 'center',
                       minHeight: '3.1rem',
                       borderRadius: '999px',
-                      border: '1px solid rgba(242, 237, 228, 0.28)',
-                      color: '#f2ede4',
+                      border: '1px solid rgba(255, 255, 255, 0.28)',
+                      color: 'var(--iv-paper, #FFFFFF)',
                       textDecoration: 'none',
                       fontSize: '0.72rem',
                       fontWeight: 700,

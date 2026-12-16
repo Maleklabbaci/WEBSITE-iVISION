@@ -8,9 +8,9 @@ const textContent = {
       ar: ['الرئيسية', 'من نحن', 'خدماتنا', 'المعرض', 'الأدوات', 'المدونة', 'اتصل بنا'],
     },
     cta: {
-      fr: 'PARLER DE MON PROJET',
-      en: 'START A PROJECT',
-      ar: 'لنتحدث عن مشروعي',
+      fr: 'Demander un rappel',
+      en: 'Request a call',
+      ar: 'طلب مكالمة',
     },
   },
   guide: {
@@ -40,36 +40,32 @@ const textContent = {
   },
   hero: {
     badge: {
-      fr: 'VOTRE PARTENAIRE CROISSANCE',
+      fr: 'VOTRE PARTENAIRE DE CROISSANCE',
       en: 'YOUR GROWTH PARTNER',
       ar: 'شريكك في النمو',
     },
     title: {
-      fr: 'AGENCE DE|MARKETING|DIGITAL|EN ALGÉRIE',
-      en: 'DIGITAL|MARKETING|AGENCY|IN ALGERIA',
-      ar: 'وكالة|تسويق|رقمي|في الجزائر',
+      fr: 'Tout votre|marketing.|Un seul forfait.',
+      en: 'All your|marketing.|One monthly plan.',
+      ar: 'كل تسويقك|الرقمي.|في باقة واحدة.',
     },
     subtitle: {
-      fr: 'Stratégie, campagnes Meta & Google, contenu et sites web : un plan adapté à votre activité, avec des résultats suivis ensemble.',
-      en: 'Strategy, Meta & Google campaigns, content and websites: a plan tailored to your business, with results we track together.',
-      ar: 'استراتيجية وحملات ميتا وجوجل ومحتوى ومواقع إلكترونية: خطة تناسب نشاطك ونتابع نتائجها معًا.',
-    },
-    middleCopy: {
-      fr: 'STRATÉGIE · CONTENU · CROISSANCE',
-      en: 'STRATEGY · CONTENT · GROWTH',
-      ar: 'استراتيجية · محتوى · نمو',
+      fr: 'IVISION crée vos contenus, gère vos publicités et automatise les premières réponses à vos clients.',
+      en: 'iVISION creates your content, manages your ads and automates the first replies to your customers.',
+      ar: 'تُعدّ iVISION محتواك، وتدير إعلاناتك، وتؤتمت الردود الأولى على طلبات عملائك.',
     },
     cta: {
-      fr: 'AUDIT GRATUIT',
-      en: 'FREE AUDIT',
-      ar: 'تدقيق مجاني',
+      fr: 'Demander un rappel',
+      en: 'Request a call',
+      ar: 'اطلب مكالمة',
     },
     secondaryCta: {
-      fr: 'NOS SERVICES',
-      en: 'OUR SERVICES',
+      fr: 'Nos services',
+      en: 'Our services',
       ar: 'خدماتنا',
-    }
+    },
   },
+
   services: {
     topline: {
       fr: 'SERVICES',
@@ -141,8 +137,8 @@ const textContent = {
     subtitle: { fr: 'Des chiffres réels pour des clients réels. Nous transformons votre investissement publicitaire en profit net grâce à une expertise technique sans compromis.', en: 'Real numbers for real clients. We turn your ad investment into net profit.', ar: 'أرقام حقيقية لعملاء حقيقيين. نحول استثمارك الإعلاني إلى ربح صافي.' }
   },
   testimonials: { 
-    title: { fr: 'ILS NOUS CONFIRMENT.', en: 'THEY CONFIRM US.', ar: 'يؤكدون لنا.' }, 
-    subtitle: { fr: 'La voix de nos partenaires qui ont vu leur business changer. Découvrez leurs retours d\'expérience après notre collaboration stratégique.', en: 'The voice of our partners who saw their business change. Discover their feedback.', ar: 'صوت شركائنا الذين رأوا أعمالهم تتغير. اكتشف تعليقاتهم.' }, 
+    title: { fr: 'CE QUE NOS CLIENTS EN DISENT', en: 'WHAT OUR CLIENTS ARE SAYING', ar: 'ماذا يقول عملاؤنا؟' },
+    subtitle: { fr: 'Quelques retours de partenaires sur leur expérience aux côtés de l’équipe iVISION.', en: 'A few reflections from partners on working with the iVISION team.', ar: 'آراء بعض شركائنا حول تجربتهم مع فريق iVISION.' },
     items: { 
       fr: [
         { quote: "Ventes multipliées par 4 en seulement 3 mois. L'expertise sur Meta est tout simplement chirurgicale. Je recommande les yeux fermés.", author: "A.K.", position: "CEO E-commerce", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=300&auto=format&fit=crop" },
@@ -218,11 +214,11 @@ const textContent = {
         en: ['Lack of clients', 'Ineffective content', 'Social media management', 'Unprofitable ads'],
         ar: ['نقص العملاء', 'محتوى غير فعال', 'تسيير حسابات', 'إعلانات غير مربحة']
       },
-      budgetLabel: { fr: 'Budget prêt à investir ?', en: 'Investment budget?', ar: 'الميزانية المستعدة للاستثمار؟' },
+      budgetLabel: { fr: 'Quel budget envisagez-vous ?', en: 'What budget do you have in mind?', ar: 'ما الميزانية التي تتوقعها؟' },
       budgetOptions: {
-        fr: ['30k - 60k DA', '60k - 120k DA', '120k - 250k DA', '+250k DA'],
-        en: ['30k - 60k DA', '60k - 120k DA', '120k - 250k DA', '+250k DA'],
-        ar: ['30-60 ألف دج', '60-120 ألف دج', '120-250 ألف دج', '+250 ألف دج']
+        fr: ['À définir ensemble', 'Budget déjà défini', 'Je souhaite être conseillé'],
+        en: ['To discuss together', 'Budget already set', 'I would like some guidance'],
+        ar: ['يُحدد بالتشاور', 'تم تحديد الميزانية', 'أرغب في الحصول على استشارة']
       },
       cta: { fr: 'LANCER MON AUDIT', en: 'START MY AUDIT', ar: 'ابدأ تدقيقي' },
       stepLabel: { fr: 'Étape {step} sur {total}', en: 'Step {step} of {total}', ar: 'خطوة {step} من {total}' },
@@ -238,7 +234,7 @@ const textContent = {
       otherProblemLabel: { fr: 'Précisez votre blocage', en: 'Specify your obstacle', ar: 'حدد عائقك' },
       requiredField: { fr: '⚠ Ce champ est obligatoire pour continuer', en: '⚠ This field is required to continue', ar: '⚠ هذا الحقل مطلوب للمتابعة' },
       networkError: { fr: 'Une erreur est survenue. Vérifiez votre connexion et réessayez.', en: 'An error occurred. Check your connection and try again.', ar: 'حدث خطأ. تحقق من اتصالك وحاول مجدداً.' },
-      budgetNote: { fr: '* Budget minimum de départ : 30 000 DA / mois', en: '* Minimum starting budget: 30,000 DA / month', ar: '* الحد الأدنى للميزانية: 30,000 دج / شهر' },
+      budgetNote: { fr: '* Le budget sera défini selon vos besoins et vos objectifs.', en: '* Your budget will be discussed around your needs and goals.', ar: '* يتم تحديد الميزانية وفق احتياجاتك وأهدافك.' },
       onlinePresenceLabel: { fr: 'Votre présence en ligne actuelle ?', en: 'Your current online presence?', ar: 'حضورك على الإنترنت حالياً؟' },
       onlinePresenceOptions: {
         fr: ['Pas de page', 'Page inactive', 'Page active mais sans résultats'],
@@ -273,6 +269,13 @@ const textContent = {
         en: ['No online visibility', 'Low lead generation', 'Poor conversion', 'Need growth', 'Strong competition', 'Other'],
         ar: ['عدم وجود ظهور على الإنترنت', 'ضعف جذب العملاء المحتملين', 'تحويل ضعيف', 'الحاجة إلى النمو', 'منافسة قوية', 'أخرى']
       },
+      servicesLabel: { fr: 'Services qui vous intéressent (facultatif)', en: 'Services you’re interested in (optional)', ar: 'الخدمات التي تهمك (اختياري)' },
+      servicesSummaryLabel: { fr: 'Services souhaités', en: 'Services of interest', ar: 'الخدمات المطلوبة' },
+      serviceOptions: {
+        fr: ['Vidéo', 'Design', 'Publicité Meta'],
+        en: ['Video', 'Design', 'Meta advertising'],
+        ar: ['الفيديو', 'التصميم', 'إعلانات ميتا']
+      },
       projectDescriptionLabel: { fr: 'Description du projet', en: 'Project Description', ar: 'وصف المشروع' },
       projectDescriptionPlaceholder: { 
         fr: 'Décrivez brièvement votre besoin et ce que vous recherchez...', 
@@ -303,11 +306,11 @@ const textContent = {
         en: ['Immediate (< 1 month)', '1-3 months', '3-6 months', 'No urgency'],
         ar: ['فوري (< شهر)', 'شهر-3 أشهر', '3-6 أشهر', 'بدون استعجالية']
       },
-      budgetMonthlyLabel: { fr: 'Budget mensuel', en: 'Monthly budget', ar: 'الميزانية الشهرية' },
+      budgetMonthlyLabel: { fr: 'Budget envisagé', en: 'Estimated budget', ar: 'الميزانية المتوقعة' },
       budgetMonthlyOptions: {
-        fr: ['30-50k DA', '50-100k DA', '100-200k DA', '200k+ DA'],
-        en: ['30-50k DA', '50-100k DA', '100-200k DA', '200k+ DA'],
-        ar: ['30-50 ألف دج', '50-100 ألف دج', '100-200 ألف دج', '+200 ألف دج']
+        fr: ['À définir ensemble', 'Budget déjà défini', 'Je souhaite être conseillé'],
+        en: ['To discuss together', 'Budget already set', 'I would like some guidance'],
+        ar: ['يُحدد بالتشاور', 'تم تحديد الميزانية', 'أرغب في الحصول على استشارة']
       },
       summaryLabel: { fr: 'Résumé de votre demande', en: 'Summary of your request', ar: 'ملخص طلبك' },
       contactInfoLabel: { fr: 'Contact', en: 'Contact', ar: 'الاتصال' },
@@ -335,7 +338,7 @@ const textContent = {
   footer: {
     tagline: { fr: 'On vous aide à grandir en Algérie.', en: 'Helping you grow in Algeria.', ar: 'نساعدك على النمو في الجزائر.' },
     copyright: { fr: 'iVISION Agency.', en: 'iVISION Agency.', ar: 'وكالة iVISION.' },
-    contactUs: { fr: 'AUDIT GRATUIT', en: 'FREE AUDIT', ar: 'تدقيق مجاني' },
+    contactUs: { fr: 'Demander un rappel', en: 'Request a call', ar: 'طلب مكالمة' },
     marketingLink: { fr: 'Marketing digital en Algérie', en: 'Digital marketing in Algeria', ar: 'التسويق الرقمي في الجزائر' },
     contentLink: { fr: 'Création de contenu en Algérie', en: 'Content creation in Algeria', ar: 'صناعة المحتوى في الجزائر' },
     adsLink: { fr: 'Publicité Meta & Google Ads', en: 'Meta & Google Ads', ar: 'إعلانات ميتا وجوجل' },
@@ -365,7 +368,6 @@ const processTranslations = (lang: Language) => {
       badge: b.hero.badge[lang],
       title: b.hero.title[lang],
       subtitle: b.hero.subtitle[lang],
-      middleCopy: b.hero.middleCopy[lang],
       cta: b.hero.cta[lang],
       secondaryCta: b.hero.secondaryCta[lang],
     },
@@ -434,6 +436,9 @@ const processTranslations = (lang: Language) => {
         businessTypeOptions: b.contact.form.businessTypeOptions[lang],
         blocagesLabel: b.contact.form.blocagesLabel[lang],
         blocagesOptions: b.contact.form.blocagesOptions[lang],
+        servicesLabel: b.contact.form.servicesLabel[lang],
+        servicesSummaryLabel: b.contact.form.servicesSummaryLabel[lang],
+        serviceOptions: b.contact.form.serviceOptions[lang],
         projectDescriptionLabel: b.contact.form.projectDescriptionLabel[lang],
         projectDescriptionPlaceholder: b.contact.form.projectDescriptionPlaceholder[lang],
         onlinePresenceNewLabel: b.contact.form.onlinePresenceNewLabel[lang],

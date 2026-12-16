@@ -6,21 +6,17 @@ interface HeaderProps {
     links: string[];
     cta: string;
   };
-  onQuoteClick: () => void;
   theme: 'dark' | 'light';
   onToggleTheme: () => void;
   language: Language;
-  onChangeLanguage: (lang: Language) => void;
   forceScrolled?: boolean;
 }
 
-type DropdownKey = 'services' | 'portfolio' | 'tools' | null;
+type DropdownKey = 'services' | 'portfolio' | 'pages' | null;
 
 const Header: React.FC<HeaderProps> = ({
   translations,
-  onQuoteClick,
   language,
-  onChangeLanguage,
   forceScrolled = false,
 }) => {
   const [scrolled, setScrolled] = useState(forceScrolled);
@@ -31,11 +27,14 @@ const Header: React.FC<HeaderProps> = ({
   const closeTimeoutRef = useRef<number | null>(null);
   const isAr = language === 'ar';
   const navLabels = {
-    home: isAr ? 'الرئيسية' : 'Accueil',
-    about: isAr ? 'من نحن' : 'À propos',
-    services: isAr ? 'خدماتنا' : 'Services',
-    blog: isAr ? 'المدونة' : 'Blog',
-    contact: isAr ? 'اتصل بنا' : 'Contact',
+    home: translations.links[0],
+    about: language === 'en' ? 'About us' : translations.links[1],
+    services: translations.links[2],
+    projects: isAr ? 'المشاريع' : language === 'en' ? 'Projects' : 'Projets',
+    pages: isAr ? 'الصفحات' : 'Pages',
+    testimonials: isAr ? 'آراء العملاء' : language === 'en' ? 'Reviews' : 'Avis',
+    blog: translations.links[5],
+    contact: translations.links[6],
   };
 
   useEffect(() => {
@@ -104,7 +103,7 @@ const Header: React.FC<HeaderProps> = ({
       return;
     }
     const targetSelector = href === '#work' ? '#etudes-de-cas' : href;
-    const scrollToTarget = () => {
+    const scrollToTarget = (attempt = 0) => {
       if (targetSelector === '#home' || targetSelector === '#accueil') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
@@ -112,6 +111,8 @@ const Header: React.FC<HeaderProps> = ({
       const el = document.querySelector(targetSelector);
       if (el) {
         el.scrollIntoView({ behavior: 'smooth' });
+      } else if (attempt < 5) {
+        window.setTimeout(() => scrollToTarget(attempt + 1), 120);
       }
     };
     const currentHash = window.location.hash;
@@ -164,6 +165,12 @@ const Header: React.FC<HeaderProps> = ({
               desc: 'صيغ النشر، التصاميم والفيديوهات القصيرة',
               href: '/portfolio-social-media-algerie.html',
               tag: 'SOCIAL',
+            },
+            {
+              title: 'One Offer',
+              desc: 'باقة شهرية للمحتوى',
+              href: '/one-offer.html',
+              tag: 'ONE OFFER',
             },
             {
               title: 'مرافقة مراكز التدريب والمدارس',
@@ -222,19 +229,27 @@ const Header: React.FC<HeaderProps> = ({
           ],
         },
         {
-          heading: '02 / CRÉATION & SOCIAL MEDIA',
+          heading: '02 / CRÉATION & RÉSEAUX SOCIAUX',
           items: [
             {
-              title: 'Création de Contenu & Studio',
-              desc: 'Direction artistique, Reels, visuels de marque & copywriting',
+              title: 'Création de contenu & studio',
+              desc: 'Direction artistique, vidéos courtes, visuels de marque et rédaction',
               href: '/creation-contenu-algerie.html',
               tag: 'STUDIO',
             },
             {
-              title: 'Portfolio Social Media',
-              desc: 'Formats éditoriaux, vidéos courtes & univers de marque',
+              title: 'Créations pour les réseaux sociaux',
+              desc: 'Formats éditoriaux, vidéos courtes et univers de marque',
               href: '/portfolio-social-media-algerie.html',
-              tag: 'SOCIAL',
+              tag: 'RÉSEAUX',
+            },
+            {
+              title: 'One Offer',
+              desc: language === 'en'
+                ? 'A monthly content package'
+                : 'Une formule mensuelle de contenu',
+              href: '/one-offer.html',
+              tag: 'ONE OFFER',
             },
             {
               title: 'Offre Centres de Formation',
@@ -254,13 +269,13 @@ const Header: React.FC<HeaderProps> = ({
               tag: 'SITES WEB',
             },
             {
-              title: 'Portfolio Sites Web',
-              desc: '8 réalisations web, e-commerce et produits digitaux',
+              title: 'Sites web réalisés',
+              desc: 'Sites vitrines, boutiques en ligne et produits numériques',
               href: '/portfolio-sites-web-algerie.html',
-              tag: 'PORTFOLIO',
+              tag: 'SITES',
             },
             {
-              title: 'Devis Projet Site Web',
+              title: 'Devis pour un site web',
               desc: 'Formulaire dédié aux sites web sans budget pub imposé',
               href: '/#/devis?service=site-web',
               tag: 'DEVIS WEB',
@@ -289,18 +304,36 @@ const Header: React.FC<HeaderProps> = ({
           desc: 'استعراض تفاعلي لأهم المشاريع على الرئيسية',
           href: '#work',
         },
+        {
+          num: '04',
+          title: 'العملاء والمشاريع',
+          desc: 'علامات ومشاريع ويب مختارة من iVISION',
+          href: '#projets-clients',
+        },
+        {
+          num: '05',
+          title: 'مجالات خبرتنا',
+          desc: 'التصميم والتسويق والمحتوى والتطوير',
+          href: '#secteurs',
+        },
+        {
+          num: '06',
+          title: 'منهجية العمل',
+          desc: 'من الاكتشاف إلى الإطلاق والمتابعة',
+          href: '#processus',
+        },
       ]
     : [
         {
           num: '01',
-          title: 'Portfolio Sites Web',
-          desc: 'Boutiques e-commerce, sites vitrines & produits digitaux (8 projets)',
+            title: 'Sites web réalisés',
+            desc: 'Boutiques en ligne, sites vitrines et produits numériques',
           href: '/portfolio-sites-web-algerie.html',
         },
         {
           num: '02',
-          title: 'Portfolio Social Media',
-          desc: 'Créations visuelles, formats courts Reels & direction artistique',
+            title: 'Créations pour les réseaux sociaux',
+            desc: 'Visuels, vidéos courtes et direction artistique',
           href: '/portfolio-social-media-algerie.html',
         },
         {
@@ -308,6 +341,24 @@ const Header: React.FC<HeaderProps> = ({
           title: 'Études de cas (Accueil)',
           desc: 'Parcourir la galerie interactive sur la page d’accueil',
           href: '#work',
+        },
+        {
+          num: '04',
+          title: 'Clients & projets',
+          desc: 'Une sélection de marques et de projets iVISION',
+          href: '#projets-clients',
+        },
+        {
+          num: '05',
+          title: 'Nos expertises',
+          desc: 'Design, marketing, contenu et développement',
+          href: '#secteurs',
+        },
+        {
+          num: '06',
+          title: 'Notre méthode',
+          desc: 'Du cadrage au lancement et au suivi',
+          href: '#processus',
         },
       ];
 
@@ -377,6 +428,36 @@ const Header: React.FC<HeaderProps> = ({
         },
       ];
 
+  const pagesItems = [
+    ...toolsItems,
+    {
+      num: '06',
+      title: isAr ? 'الأسئلة المتكررة' : language === 'en' ? 'Frequently asked questions' : 'Questions fréquentes',
+      desc: isAr ? 'تفاصيل العرض وطريقة العمل' : language === 'en' ? 'Offer details and how we work' : 'Les détails de l’offre et notre méthode',
+      href: '#faq',
+    },
+    {
+      num: '07',
+      title: navLabels.blog,
+      desc: isAr
+        ? 'مقالات ونصائح حول التسويق الرقمي في الجزائر'
+        : language === 'en'
+          ? 'Articles and insights on digital growth in Algeria'
+          : 'Conseils et actualités autour du digital en Algérie',
+      href: '/blog/',
+    },
+    {
+      num: '08',
+      title: translations.cta,
+      desc: isAr
+        ? 'شارك أولويات نشاطك مع فريق iVISION'
+        : language === 'en'
+          ? 'Tell the iVISION team what matters most to your business'
+          : 'Échangez avec l’équipe iVISION sur votre priorité',
+      href: '#rappel',
+    },
+  ];
+
   const mobileServiceItems = isAr
     ? [
         {
@@ -390,6 +471,12 @@ const Header: React.FC<HeaderProps> = ({
           desc: 'إخراج فني، فيديوهات Reels وتصاميم',
           href: '/creation-contenu-algerie.html',
           tag: 'STUDIO',
+        },
+        {
+          title: 'One Offer',
+          desc: 'باقة شهرية للمحتوى',
+          href: '/one-offer.html',
+          tag: 'ONE OFFER',
         },
         {
           title: 'إعلانات Meta & Google Ads',
@@ -430,6 +517,14 @@ const Header: React.FC<HeaderProps> = ({
           tag: 'STUDIO',
         },
         {
+          title: 'One Offer',
+          desc: language === 'en'
+            ? 'A monthly content package'
+            : 'Une formule mensuelle de contenu',
+          href: '/one-offer.html',
+          tag: 'ONE OFFER',
+        },
+        {
           title: 'Publicité Meta & Google Ads',
           desc: 'Campagnes sponsorisées & génération de leads',
           href: '/publicite-meta-google-ads-algerie.html',
@@ -459,17 +554,20 @@ const Header: React.FC<HeaderProps> = ({
     <>
       <header className={`iv-header ${scrolled || open || activeDropdown ? 'is-scrolled' : ''}`}>
         <div className="iv-header-inner">
-          <a
-            href="#accueil"
-            onClick={(e) => {
-              e.preventDefault();
-              navigateToSection('#accueil');
-            }}
-            className="iv-logo"
-            aria-label="iVISION"
-          >
-            <img src="/images/ivision-logo-white.png" alt="iVISION" width={120} height={38} />
-          </a>
+          <div className="iv-header-brand-group">
+            <a
+              href="#accueil"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToSection('#accueil');
+              }}
+              className="iv-logo"
+              aria-label="iVISION"
+            >
+              <img src="/images/ivision-brand/logo-ivision-slate.png" alt="iVISION" width={126} height={34} />
+            </a>
+
+          </div>
 
           <nav
             ref={navRef}
@@ -495,6 +593,56 @@ const Header: React.FC<HeaderProps> = ({
             >
               {navLabels.about}
             </a>
+
+            {/* MENU DÉROULANT : PORTFOLIO */}
+            <div
+              className={`iv-nav-item has-dropdown ${activeDropdown === 'portfolio' ? 'is-open' : ''}`}
+              onMouseEnter={() => openDropdown('portfolio')}
+              onMouseLeave={scheduleCloseDropdown}
+            >
+              <button
+                type="button"
+                className="iv-nav-trigger"
+                aria-expanded={activeDropdown === 'portfolio'}
+                onClick={() => toggleDropdown('portfolio')}
+              >
+                <span>{navLabels.projects}</span>
+                <i className="iv-caret" aria-hidden="true">⌄</i>
+              </button>
+
+              <div className="iv-dropdown iv-dropdown-list" role="region" aria-label={navLabels.projects}>
+                <span className="iv-mega-heading">
+                  {isAr
+                    ? 'أعمالنا ومشاريعنا المعروضة'
+                    : language === 'en'
+                      ? 'SELECTED iVISION PROJECTS'
+                      : 'SÉLECTION DE RÉALISATIONS iVISION'}
+                </span>
+                <div className="iv-mega-list">
+                  {portfolioItems.map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      className="iv-dropdown-link"
+                      onClick={(e) => {
+                        if (item.href.startsWith('#')) {
+                          e.preventDefault();
+                          navigateToSection(item.href);
+                        } else {
+                          setActiveDropdown(null);
+                        }
+                      }}
+                    >
+                      <div className="iv-dropdown-link-top">
+                        <strong>{item.title}</strong>
+                        <em>{item.num}</em>
+                      </div>
+                      <span>{item.desc}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
 
             {/* MENU DÉROULANT : SERVICES (MEGA-MENU 3 COLONNES) */}
             <div
@@ -549,28 +697,28 @@ const Header: React.FC<HeaderProps> = ({
               </div>
             </div>
 
-            {/* MENU DÉROULANT : PORTFOLIO */}
+            {/* MENU DÉROULANT : PAGES & RESSOURCES */}
             <div
-              className={`iv-nav-item has-dropdown ${activeDropdown === 'portfolio' ? 'is-open' : ''}`}
-              onMouseEnter={() => openDropdown('portfolio')}
+              className={`iv-nav-item has-dropdown ${activeDropdown === 'pages' ? 'is-open' : ''}`}
+              onMouseEnter={() => openDropdown('pages')}
               onMouseLeave={scheduleCloseDropdown}
             >
               <button
                 type="button"
                 className="iv-nav-trigger"
-                aria-expanded={activeDropdown === 'portfolio'}
-                onClick={() => toggleDropdown('portfolio')}
+                aria-expanded={activeDropdown === 'pages'}
+                onClick={() => toggleDropdown('pages')}
               >
-                <span>{isAr ? 'المعرض' : 'Portfolio'}</span>
+                <span>{navLabels.pages}</span>
                 <i className="iv-caret" aria-hidden="true">⌄</i>
               </button>
 
-              <div className="iv-dropdown iv-dropdown-list" role="region" aria-label="Portfolio">
+              <div className="iv-dropdown iv-dropdown-list iv-dropdown-pages" role="region" aria-label={navLabels.pages}>
                 <span className="iv-mega-heading">
-                  {isAr ? 'أعمالنا ومشاريعنا المعروضة' : 'SÉLECTION DE RÉALISATIONS iVISION'}
+                  {isAr ? 'صفحات وموارد iVISION' : language === 'en' ? 'PAGES & RESOURCES' : 'PAGES & RESSOURCES'}
                 </span>
                 <div className="iv-mega-list">
-                  {portfolioItems.map((item) => (
+                  {pagesItems.map((item) => (
                     <a
                       key={item.href}
                       href={item.href}
@@ -594,97 +742,20 @@ const Header: React.FC<HeaderProps> = ({
                 </div>
               </div>
             </div>
-
-            {/* MENU DÉROULANT : OUTILS INTERACTIFS */}
-            <div
-              className={`iv-nav-item has-dropdown ${activeDropdown === 'tools' ? 'is-open' : ''}`}
-              onMouseEnter={() => openDropdown('tools')}
-              onMouseLeave={scheduleCloseDropdown}
-            >
-              <button
-                type="button"
-                className="iv-nav-trigger"
-                aria-expanded={activeDropdown === 'tools'}
-                onClick={() => toggleDropdown('tools')}
-              >
-                <span>{isAr ? 'الأدوات' : 'Outils'}</span>
-                <i className="iv-caret" aria-hidden="true">⌄</i>
-              </button>
-
-              <div className="iv-dropdown iv-dropdown-list" role="region" aria-label={isAr ? 'الأدوات' : 'Outils'}>
-                <span className="iv-mega-heading">
-                  {isAr ? 'أدوات تفاعلية مجانية لاتخاذ القرار' : 'OUTILS & SIMULATEURS INTERACTIFS'}
-                </span>
-                <div className="iv-mega-list">
-                  {toolsItems.map((item) => (
-                    <a
-                      key={item.href}
-                      href={item.href}
-                      className="iv-dropdown-link"
-                      onClick={() => setActiveDropdown(null)}
-                    >
-                      <div className="iv-dropdown-link-top">
-                        <strong>{item.title}</strong>
-                        <em>{item.num}</em>
-                      </div>
-                      <span>{item.desc}</span>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <a
-              href="/#/blog"
-              onClick={() => {
-                setOpen(false);
-                setActiveDropdown(null);
-              }}
-            >
-              {navLabels.blog}
-            </a>
-
-            <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                navigateToSection('#contact');
-              }}
-            >
-              {navLabels.contact}
-            </a>
           </nav>
 
           <div className="iv-header-actions">
-            <div
-              className="iv-lang-switch"
-              role="group"
-              aria-label={isAr ? 'تغيير اللغة' : 'Changer de langue'}
+            <a
+              className="iv-header-cta"
+              href="#rappel"
+              aria-label={isAr ? 'اطلب مكالمة من iVISION' : language === 'en' ? 'Request a call from iVISION' : 'Demander un rappel à iVISION'}
+              onClick={(event) => { event.preventDefault(); navigateToSection('#rappel'); }}
             >
-              <button
-                type="button"
-                className={`iv-lang-btn ${language === 'fr' ? 'is-active' : ''}`}
-                onClick={() => onChangeLanguage('fr')}
-                aria-pressed={language === 'fr'}
-                title="Français"
-              >
-                FR
-              </button>
-              <button
-                type="button"
-                className={`iv-lang-btn ${language === 'ar' ? 'is-active' : ''}`}
-                onClick={() => onChangeLanguage('ar')}
-                aria-pressed={language === 'ar'}
-                title="العربية"
-              >
-                AR
-              </button>
-            </div>
-
-            <button onClick={onQuoteClick} className="iv-header-cta">
               <span>{translations.cta}</span>
-              <b aria-hidden="true">↗</b>
-            </button>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                <path d="M4.5 12h15m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </a>
 
             <button
               type="button"
@@ -715,30 +786,6 @@ const Header: React.FC<HeaderProps> = ({
       />
 
       <div className={`iv-mobile-menu ${open ? 'is-open' : ''}`} aria-hidden={!open}>
-        <div
-          className="iv-mobile-lang"
-          role="group"
-          aria-label={isAr ? 'تغيير اللغة' : 'Changer de langue'}
-        >
-          <button
-            type="button"
-            className={`iv-lang-btn ${language === 'fr' ? 'is-active' : ''}`}
-            onClick={() => onChangeLanguage('fr')}
-            aria-pressed={language === 'fr'}
-          >
-            Français
-          </button>
-          <button
-            type="button"
-            className={`iv-lang-btn ${language === 'ar' ? 'is-active' : ''}`}
-            onClick={() => onChangeLanguage('ar')}
-            lang="ar"
-            aria-pressed={language === 'ar'}
-          >
-            العربية
-          </button>
-        </div>
-
         <nav className="iv-mobile-nav" aria-label={isAr ? 'قائمة الهاتف' : 'Navigation mobile'}>
           <a
             href="#accueil"
@@ -801,7 +848,7 @@ const Header: React.FC<HeaderProps> = ({
               aria-expanded={mobileSection === 'portfolio'}
               onClick={() => setMobileSection((prev) => (prev === 'portfolio' ? null : 'portfolio'))}
             >
-              <span>{isAr ? 'المعرض' : 'Portfolio'}</span>
+              <span>{navLabels.projects}</span>
               <i className="iv-caret" aria-hidden="true">⌄</i>
             </button>
             {mobileSection === 'portfolio' && (
@@ -831,25 +878,32 @@ const Header: React.FC<HeaderProps> = ({
             )}
           </div>
 
-          {/* ACCORDÉON MOBILE : OUTILS */}
-          <div className={`iv-mobile-group ${mobileSection === 'tools' ? 'is-open' : ''}`}>
+          {/* ACCORDÉON MOBILE : PAGES & RESSOURCES */}
+          <div className={`iv-mobile-group ${mobileSection === 'pages' ? 'is-open' : ''}`}>
             <button
               type="button"
               className="iv-mobile-row iv-mobile-accordion-btn"
-              aria-expanded={mobileSection === 'tools'}
-              onClick={() => setMobileSection((prev) => (prev === 'tools' ? null : 'tools'))}
+              aria-expanded={mobileSection === 'pages'}
+              onClick={() => setMobileSection((prev) => (prev === 'pages' ? null : 'pages'))}
             >
-              <span>{isAr ? 'الأدوات التفاعلية' : 'Outils & Simulateurs'}</span>
+              <span>{navLabels.pages}</span>
               <i className="iv-caret" aria-hidden="true">⌄</i>
             </button>
-            {mobileSection === 'tools' && (
+            {mobileSection === 'pages' && (
               <div className="iv-mobile-sublist">
-                {toolsItems.map((item) => (
+                {pagesItems.map((item) => (
                   <a
                     key={item.href}
                     href={item.href}
                     className="iv-mobile-sublink"
-                    onClick={() => setOpen(false)}
+                    onClick={(e) => {
+                      if (item.href.startsWith('#')) {
+                        e.preventDefault();
+                        navigateToSection(item.href);
+                      } else {
+                        setOpen(false);
+                      }
+                    }}
                   >
                     <div className="iv-mobile-sublink-top">
                       <strong>{item.title}</strong>
@@ -863,35 +917,16 @@ const Header: React.FC<HeaderProps> = ({
           </div>
 
           <a
-            href="/#/blog"
-            className="iv-mobile-row"
-            onClick={() => setOpen(false)}
-          >
-            <span>{navLabels.blog}</span>
-          </a>
-
-          <a
-            href="#contact"
-            className="iv-mobile-row"
-            onClick={(e) => {
-              e.preventDefault();
-              navigateToSection('#contact');
-            }}
-          >
-            <span>{navLabels.contact}</span>
-          </a>
-
-          <button
-            type="button"
             className="iv-mobile-cta-btn"
-            onClick={() => {
-              setOpen(false);
-              onQuoteClick();
-            }}
+            href="#rappel"
+            aria-label={isAr ? 'اطلب مكالمة من iVISION' : language === 'en' ? 'Request a call from iVISION' : 'Demander un rappel à iVISION'}
+            onClick={(event) => { event.preventDefault(); navigateToSection('#rappel'); }}
           >
             <span>{translations.cta}</span>
-            <b aria-hidden="true">↗</b>
-          </button>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <path d="M4.5 12h15m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </a>
         </nav>
       </div>
     </>

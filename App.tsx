@@ -1,11 +1,11 @@
-import React, { useState, useEffect, Suspense, lazy } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, Suspense, lazy } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import AboutVisual from './components/AboutVisual';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
 import MobileConversionBar from './components/MobileConversionBar';
 import ScrollToTopButton from './components/ScrollToTopButton';
+import FloatingLanguageSwitcher from './components/FloatingLanguageSwitcher';
 import QuoteForm from './components/QuoteForm';
 import WebProjectQuoteForm from './components/WebProjectQuoteForm';
 import TrainingCenterLanding from './components/TrainingCenterLanding';
@@ -17,12 +17,14 @@ import { updateSEO } from './lib/seo-utils';
 import { initReveal } from './lib/reveal';
 import { WHATSAPP_NUMBER } from './lib/config';
 
+const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
 // ===== LAZY LOADING (Performance) =====
 const BlogList = lazy(() => import('./components/BlogList'));
 const BlogPostPage = lazy(() => import('./components/BlogPostPage'));
 const ServicePage = lazy(() => import('./components/ServicePage'));
 const InteractiveToolsPage = lazy(() => import('./components/InteractiveToolsPage'));
-const HomeBelowFold = lazy(() => import('./components/HomeBelowFold'));
+const HomeEditorialLanding = lazy(() => import('./components/HomeEditorialLanding'));
 
 // ===== PAGE LOADER =====
 const PageLoader: React.FC<{ language?: Language }> = ({ language = 'fr' }) => (
@@ -167,11 +169,11 @@ const parseHash = (): { view: ViewType; slug?: string } => {
   return { view: route.type, slug };
 };
 
-type HomeSectionsProps = { language: Language; translations: typeof translations.fr };
+type HomeSectionsProps = { language: Language; translations: typeof translations.fr; onOpenPolicy: () => void };
 
 // Le pré-rendu peut fournir la même section de manière synchrone ; le navigateur
 // conserve l'import lazy afin de ne télécharger le bas de page qu'à la demande.
-const App: React.FC<{ homeSections?: React.ComponentType<HomeSectionsProps> }> = ({ homeSections: HomeSections = HomeBelowFold }) => {
+const App: React.FC<{ homeSections?: React.ComponentType<HomeSectionsProps> }> = ({ homeSections: HomeSections = HomeEditorialLanding }) => {
   const [isLoading] = useState(false);
   const [language, setLanguage] = useState<Language>('fr');
   const [theme, setTheme] = useState<'dark' | 'light'>('light');
@@ -179,6 +181,7 @@ const App: React.FC<{ homeSections?: React.ComponentType<HomeSectionsProps> }> =
   const [policyType, setPolicyType] = useState<'privacy' | 'terms' | null>(null);
   const [currentView, setCurrentView] = useState<ViewType>('home');
   const [currentSlug, setCurrentSlug] = useState<string>('');
+  const languageChangeAnchorTop = useRef<number | null>(null);
 
   // L’entrée sur la home reste immédiate, comme sur l’expérience de référence.
   const [showLangSelector, setShowLangSelector] = useState(false);
@@ -235,10 +238,20 @@ const App: React.FC<{ homeSections?: React.ComponentType<HomeSectionsProps> }> =
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     document.documentElement.lang = language;
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
-  }, [language]);
+
+    const previousAnchorTop = languageChangeAnchorTop.current;
+    languageChangeAnchorTop.current = null;
+    if (previousAnchorTop === null || currentView !== 'home') return;
+
+    const recallSection = document.getElementById('rappel');
+    if (!recallSection) return;
+
+    const anchorShift = recallSection.getBoundingClientRect().top - previousAnchorTop;
+    if (Math.abs(anchorShift) > 1) window.scrollBy({ top: anchorShift, behavior: 'instant' });
+  }, [language, currentView]);
 
   useEffect(() => {
     if (currentView !== 'home') return;
@@ -259,9 +272,21 @@ const App: React.FC<{ homeSections?: React.ComponentType<HomeSectionsProps> }> =
     }
   }, [theme]);
 
-  const handleSelectLanguage = (selectedLanguage: Language) => {
+  const handleLanguageChange = (selectedLanguage: Language) => {
+    if (selectedLanguage === language) return;
+
+    const recallSection = currentView === 'home' ? document.getElementById('rappel') : null;
+    const recallBounds = recallSection?.getBoundingClientRect();
+    languageChangeAnchorTop.current = recallBounds && recallBounds.bottom > 0 && recallBounds.top < window.innerHeight
+      ? recallBounds.top
+      : null;
+
     setLanguage(selectedLanguage);
     localStorage.setItem('ivision-lang-selected', selectedLanguage);
+  };
+
+  const handleSelectLanguage = (selectedLanguage: Language) => {
+    handleLanguageChange(selectedLanguage);
     setIsExitingLangSelector(true);
     setTimeout(() => setShowLangSelector(false), 500);
   };
@@ -271,7 +296,7 @@ const App: React.FC<{ homeSections?: React.ComponentType<HomeSectionsProps> }> =
   };
 
   const handleOpenQuotePage = () => {
-    window.location.hash = '/devis';
+    window.location.hash = 'rappel';
   };
   
   const t = translations[language] || translations['fr'];
@@ -317,27 +342,28 @@ const App: React.FC<{ homeSections?: React.ComponentType<HomeSectionsProps> }> =
       case 'home':
       default:
         return (
-          <>
-            <Hero translations={t.hero} onQuoteClick={handleOpenQuotePage} language={language} />
-            <AboutVisual language={language} />
+          <div className="iv-home-page" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+            <div className="iv-home-primary">
+              <Hero translations={t.hero} onQuoteClick={handleOpenQuotePage} language={language} />
+            </div>
             <Suspense fallback={null}>
-              <HomeSections
-                language={language}
-                translations={t}
-              />
+              <HomeSections language={language} translations={t} onOpenPolicy={() => setPolicyType('privacy')} />
             </Suspense>
-          </>
+          </div>
         );
     }
   };
 
   return (
-    <div className="min-h-screen relative font-sans overflow-x-clip selection:bg-brand-blue selection:text-white">
+    <div className="iv-app-shell min-h-screen relative font-sans overflow-x-clip selection:bg-brand-blue selection:text-white">
       <StaticBackground />
       
       {!isLoading && (
         <>
           <WhatsAppButton phoneNumber={WHATSAPP_NUMBER} message={t.whatsapp?.message || ""} />
+          {!showLangSelector && !policyType && !showGuide && (
+            <FloatingLanguageSwitcher language={language} onChangeLanguage={handleLanguageChange} />
+          )}
           <ScrollToTopButton />
         </>
       )}
@@ -365,23 +391,18 @@ const App: React.FC<{ homeSections?: React.ComponentType<HomeSectionsProps> }> =
       <PolicyModal isOpen={!!policyType} onClose={() => setPolicyType(null)} type={policyType || 'privacy'} language={language} />
       
       <div 
-        className={`relative z-10 flex flex-col min-h-screen transition-all duration-700 ${isLoading ? 'opacity-0' : 'opacity-100'} ${(showLangSelector || policyType) ? 'filter blur-md' : ''}`}
+        className={`iv-site-frame relative z-10 flex flex-col min-h-screen transition-all duration-700 ${currentView === 'home' ? 'iv-site-frame-home' : ''} ${isLoading ? 'opacity-0' : 'opacity-100'} ${(showLangSelector || policyType) ? 'filter blur-md' : ''}`}
       >
         <Header 
           translations={t.header} 
-          onQuoteClick={handleOpenQuotePage} 
           theme={theme}
           onToggleTheme={toggleTheme}
           language={language}
-          forceScrolled={currentView !== 'home' && currentView !== 'tools'}
-          onChangeLanguage={(lang) => {
-            setLanguage(lang);
-            localStorage.setItem('ivision-lang-selected', lang);
-          }}
+          forceScrolled={currentView !== 'home'}
         />
         
         <main className="flex-grow">
-          <div key={currentView + currentSlug} className="iv-page-enter">
+          <div key={currentView + currentSlug} className={`iv-page-enter iv-page-${currentView}`}>
             {renderContent()}
           </div>
         </main>

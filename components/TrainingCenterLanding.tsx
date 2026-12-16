@@ -700,7 +700,7 @@ const TrainingCenterLanding: React.FC<Props> = ({ language: lang }) => {
               </div>
             </div>
           </div>
-          <p className="text-center text-[11px] font-bold uppercase tracking-widest text-brand-gray/30 mt-10">✦ {T.footerNote[lang]}</p>
+          <p className="text-center text-[11px] font-bold uppercase tracking-widest text-brand-gray/30 mt-10">{T.footerNote[lang]}</p>
         </div>
       </section>
 

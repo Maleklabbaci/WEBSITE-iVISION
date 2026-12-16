@@ -1,60 +1,85 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import type { Language } from '../lib/translations';
 
 interface HeroProps {
-  translations: { badge: string; title: string; subtitle: string; middleCopy: string; cta: string; secondaryCta: string };
+  translations: {
+    title: string;
+    subtitle: string;
+    cta: string;
+  };
   onQuoteClick: () => void;
   language?: Language;
 }
 
 const Hero: React.FC<HeroProps> = ({ translations, onQuoteClick, language = 'fr' }) => {
-  const [lineOne, lineTwo, lineThree, location] = translations.title.split('|');
-  const [visible, setVisible] = useState(false);
-  const backgroundRef = useRef<HTMLImageElement>(null);
-  const titleRef = useRef<HTMLDivElement>(null);
-  const signature = language === 'ar'
-    ? { aria: 'خبرات iVISION', items: ['استراتيجية', 'محتوى', 'تجارب ويب'] }
-    : { aria: 'Expertises iVISION', items: ['STRATEGY', 'CONTENT', 'WEB EXPERIENCES'] };
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setVisible(true), 100);
-    let frame = 0;
-    const onMove = (event: MouseEvent) => {
-      if (window.innerWidth < 1024 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const x = (event.clientX / window.innerWidth - 0.5) * 12;
-      const y = (event.clientY / window.innerHeight - 0.5) * 8;
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        if (backgroundRef.current) backgroundRef.current.style.transform = `scale(1.04) translate3d(${x * -0.12}px, ${y * -0.12}px, 0)`;
-        if (titleRef.current) titleRef.current.style.transform = `translate3d(${x * 0.05}px, ${y * 0.05}px, 0)`;
-      });
-    };
-    window.addEventListener('mousemove', onMove, { passive: true });
-    return () => { window.clearTimeout(timer); cancelAnimationFrame(frame); window.removeEventListener('mousemove', onMove); };
-  }, []);
+  const [lineOne = '', lineTwo = '', accentLine = ''] = translations.title.split('|');
 
   return (
-    <section id="accueil" className={`iv-hero ${visible ? 'is-visible' : ''}`}>
-      <div className="iv-hero-bg" aria-hidden="true">
-        <img ref={backgroundRef} src="/images/agency-hero-growth.webp" srcSet="/images/agency-hero-growth-960.webp 960w, /images/agency-hero-growth-1600.webp 1600w, /images/agency-hero-growth.webp 2560w" sizes="100vw" width={2560} height={1440} fetchPriority="high" alt="" style={{ transform: 'scale(1.04)' }} />
-        <div className="iv-hero-shade" />
+    <section id="accueil" className="iv-hero iv-editorial-hero" dir={language === 'ar' ? 'rtl' : 'ltr'} aria-labelledby="iv-hero-title">
+      <div className="iv-hero-background" aria-hidden="true">
+        <img
+          src="/images/ivision-hero-office-2x.webp"
+          alt=""
+          width={1472}
+          height={1840}
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+        />
       </div>
-
-      <div className="iv-hero-top">
-        <div className="iv-hero-meta"><span className="iv-hero-pulse" /><span className="iv-hero-badge">{translations.badge}</span></div>
-      </div>
-
       <div className="iv-hero-main">
-        <div ref={titleRef} className="iv-hero-title-wrap">
-          <h1 aria-label={translations.title.replaceAll('|', ' ')}><span>{lineOne} </span><span className="iv-hero-title-indent">{language === 'ar' ? lineTwo : lineTwo.toLowerCase()} <b aria-hidden="true">✦</b></span><span>{lineThree} </span><span className="iv-hero-location">{location}</span></h1>
+        <div className="iv-hero-copy">
+          <span className="iv-editorial-eyebrow iv-hero-eyebrow">
+            <i aria-hidden="true" />
+            {language === 'ar' ? 'تسويق رقمي · الجزائر' : language === 'en' ? 'DIGITAL MARKETING · ALGERIA' : 'MARKETING DIGITAL · ALGÉRIE'}
+          </span>
+          <div className="iv-hero-title-stage">
+            <div className="iv-hero-social-row" aria-hidden="true">
+              <div className="iv-hero-social-pair iv-hero-social-pair--left">
+                <span className="iv-hero-social-badge iv-hero-social-badge--instagram">
+                  <svg viewBox="0 0 24 24"><path d="M7.03.084c-1.277.06-2.149.264-2.911.563-.789.308-1.458.72-2.123 1.388-.665.668-1.075 1.337-1.38 2.127-.296.764-.496 1.637-.552 2.914C.008 8.354-.004 8.765.002 12.023c.006 3.259.02 3.667.082 4.947.061 1.277.264 2.148.564 2.911.308.789.72 1.457 1.388 2.123.668.665 1.336 1.074 2.128 1.38.763.295 1.636.496 2.913.552 1.278.056 1.689.069 4.947.063 3.258-.006 3.668-.021 4.948-.082 1.28-.061 2.147-.265 2.91-.563.788-.309 1.457-.72 2.122-1.388.665-.668 1.075-1.338 1.38-2.128.296-.763.497-1.636.552-2.912.056-1.281.069-1.69.063-4.948-.006-3.258-.021-3.667-.082-4.947-.061-1.28-.264-2.149-.563-2.912-.309-.789-.72-1.457-1.388-2.123-.668-.665-1.338-1.074-2.128-1.379-.763-.296-1.636-.497-2.913-.552C15.647.009 15.236-.005 11.977.001 8.718.008 8.31.022 7.03.084M7.17 21.777c-1.17-.051-1.805-.245-2.229-.408-.56-.216-.96-.477-1.382-.895-.422-.418-.681-.819-.9-1.378-.164-.424-.362-1.058-.417-2.228-.06-1.265-.072-1.644-.079-4.848-.007-3.204.005-3.583.061-4.848.05-1.169.245-1.805.408-2.228.216-.562.476-.96.895-1.382.419-.422.818-.681 1.378-.9.423-.165 1.058-.361 2.227-.417 1.266-.06 1.645-.072 4.849-.079 3.203-.007 3.583.005 4.849.061 1.169.05 1.805.244 2.228.408.561.216.96.475 1.382.895.422.419.682.818.901 1.379.165.421.361 1.056.417 2.226.06 1.266.074 1.645.079 4.848.006 3.203-.005 3.584-.061 4.848-.051 1.17-.245 1.806-.408 2.229-.216.561-.476.96-.895 1.382-.419.421-.818.681-1.378.9-.423.165-1.058.362-2.226.417-1.266.06-1.645.072-4.85.079-3.204.007-3.582-.006-4.847-.061M16.953 5.586a1.44 1.44 0 1 0 1.437-1.442 1.44 1.44 0 0 0-1.437 1.442M5.839 12.012c.006 3.403 2.77 6.156 6.173 6.149 3.402-.006 6.157-2.77 6.15-6.173-.006-3.403-2.771-6.157-6.174-6.15-3.403.007-6.156 2.771-6.15 6.174M8 12.008a4 4 0 1 1 4.008 3.992A4 4 0 0 1 8 12.008" /></svg>
+                </span>
+                <span className="iv-hero-social-badge iv-hero-social-badge--snapchat">
+                  <svg viewBox="0 0 24 24"><path d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.36-1.333.81-.09.224-.061.524.12.868l.015.015c.06.136 1.526 3.475 4.791 4.014.255.044.435.27.42.509 0 .075-.015.149-.045.225-.24.569-1.273.988-3.146 1.271-.059.091-.12.375-.164.57-.029.179-.074.36-.134.553-.076.271-.27.405-.555.405h-.03c-.135 0-.313-.031-.538-.074-.36-.075-.765-.135-1.273-.135-.3 0-.599.015-.913.074-.6.104-1.123.464-1.723.884-.853.599-1.826 1.288-3.294 1.288-.06 0-.119-.015-.18-.015h-.149c-1.468 0-2.427-.675-3.279-1.288-.599-.42-1.107-.779-1.707-.884-.314-.045-.629-.074-.928-.074-.54 0-.958.089-1.272.149-.211.043-.391.074-.54.074-.374 0-.523-.224-.583-.42-.061-.192-.09-.389-.135-.567-.046-.181-.105-.494-.166-.57-1.918-.222-2.95-.642-3.189-1.226-.031-.063-.052-.15-.055-.225-.015-.243.165-.465.42-.509 3.264-.54 4.73-3.879 4.791-4.02l.016-.029c.18-.345.224-.645.119-.869-.195-.434-.884-.658-1.332-.809-.121-.029-.24-.074-.346-.119-1.107-.435-1.257-.93-1.197-1.273.09-.479.674-.793 1.168-.793.146 0 .27.029.383.074.42.194.789.3 1.104.3.234 0 .384-.06.465-.105l-.046-.569c-.098-1.626-.225-3.651.307-4.837C7.392 1.077 10.739.807 11.727.807l.419-.015h.06z" /></svg>
+                </span>
+                <span className="iv-hero-social-badge iv-hero-social-badge--facebook">
+                  <svg viewBox="0 0 24 24"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" /></svg>
+                </span>
+              </div>
+              <div className="iv-hero-social-pair iv-hero-social-pair--right">
+                <span className="iv-hero-social-badge iv-hero-social-badge--tiktok">
+                  <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07Z" /></svg>
+                </span>
+                <span className="iv-hero-social-badge iv-hero-social-badge--youtubeshorts">
+                  <svg viewBox="0 0 24 24"><path d="m18.931 9.99-1.441-.601 1.717-.913a4.48 4.48 0 0 0 1.874-6.078 4.506 4.506 0 0 0-6.09-1.874L4.792 5.929a4.504 4.504 0 0 0-2.402 4.193 4.521 4.521 0 0 0 2.666 3.904c.036.012 1.442.6 1.442.6l-1.706.901a4.51 4.51 0 0 0-2.369 3.967A4.528 4.528 0 0 0 6.93 24c.725 0 1.437-.174 2.08-.508l10.21-5.406a4.494 4.494 0 0 0 2.39-4.192 4.525 4.525 0 0 0-2.678-3.904ZM9.597 15.19V8.824l6.007 3.184z" /></svg>
+                </span>
+                <span className="iv-hero-social-badge iv-hero-social-badge--googleads">
+                  <svg viewBox="0 0 24 24"><path d="M3.9998 22.9291C1.7908 22.9291 0 21.1383 0 18.9293s1.7908-3.9998 3.9998-3.9998 3.9998 1.7908 3.9998 3.9998-1.7908 3.9998-3.9998 3.9998zm19.4643-6.0004L15.4632 3.072C14.3586 1.1587 11.9121.5028 9.9988 1.6074S7.4295 5.1585 8.5341 7.0718l8.0009 13.8567c1.1046 1.9133 3.5511 2.5679 5.4644 1.4646 1.9134-1.1046 2.568-3.5511 1.4647-5.4644zM7.5137 4.8438L1.5645 15.1484A4.5 4.5 0 0 1 4 14.4297c2.5597-.0075 4.6248 2.1585 4.4941 4.7148l3.2168-5.5723-3.6094-6.25c-.4499-.7793-.6322-1.6394-.5878-2.4784z" /></svg>
+                </span>
+              </div>
+            </div>
+            <div className="iv-hero-title-wrap">
+              <h1 id="iv-hero-title">
+                <span>{lineOne}</span>
+                <span>{lineTwo}</span>
+                <em>{accentLine}</em>
+              </h1>
+            </div>
+          </div>
+          <p className="iv-hero-subtitle">{translations.subtitle}</p>
+          <div className="iv-hero-actions">
+            <button type="button" onClick={onQuoteClick} className="iv-hero-cta">
+              <span>{translations.cta}</span>
+              <ArrowUpRight aria-hidden="true" size={19} strokeWidth={1.8} />
+            </button>
+          </div>
         </div>
-
-        <div className="iv-hero-middle-copy"><span>{translations.middleCopy}</span></div>
-
-        <div className="iv-hero-footer">
-          <div className="iv-hero-copy"><p>{translations.subtitle}</p><div className="iv-hero-actions"><button type="button" onClick={onQuoteClick} className="iv-hero-cta"><span>{translations.cta}</span><b aria-hidden="true">↗</b></button><a href="#services" className="iv-hero-scroll"><span>{translations.secondaryCta}</span><b aria-hidden="true">↓</b></a></div></div>
-          <div className="iv-hero-signature" aria-label={signature.aria}><span>{signature.items[0]}</span><i aria-hidden="true" /><span>{signature.items[1]}</span><i aria-hidden="true" /><span>{signature.items[2]}</span></div>
-        </div>
+      </div>
+      <div className="iv-hero-divider" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path d="M0 66 C220 108 410 112 625 78 C840 44 1055 24 1240 53 C1325 67 1385 82 1440 70 L1440 120 L0 120 Z" />
+        </svg>
       </div>
     </section>
   );

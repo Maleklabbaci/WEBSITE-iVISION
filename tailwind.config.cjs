@@ -19,20 +19,20 @@ module.exports = {
     },
     extend: {
       colors: {
-        // ===== Palette éditoriale monochrome "iVISION" — crème chaud + noir d'encre =====
-        navy: '#14120f',                    // = encre (texte principal / fond sombre)
-        'brand-blue': '#14120f',            // accent = encre (boutons noirs, mots d'accent)
-        'brand-white': '#fbf8f2',           // = papier ivoire
-        'brand-gray': '#6b6259',            // gris chaud, lisible sur crème
-        'brand-dark': '#14120f',
-        'brand-accent': '#55504a',          // graphite chaud (secondaire)
-        'brand-paper': '#fbf8f2',
-        'brand-border': 'rgba(20,18,15,0.12)',
+        navy: '#071E47',
+        'brand-blue': '#0554F9',
+        'brand-white': '#FFFFFF',
+        'brand-gray': '#30466B',
+        'brand-dark': '#071E47',
+        'brand-accent': '#0554F9',
+        'brand-paper': '#FFFFFF',
+        'brand-border': '#D2E6FA',
       },
       fontFamily: {
-        sans: ['Jost', '"IBM Plex Sans Arabic"', '"Cairo"', 'system-ui', 'sans-serif'],
-        display: ['"Cormorant Garamond"', '"Noto Kufi Arabic"', '"Cairo"', '"IBM Plex Sans Arabic"', 'Georgia', 'serif'],
-        arabic: ['"IBM Plex Sans Arabic"', '"Cairo"', 'system-ui', 'sans-serif'],
+        sans: ['"DM Sans"', '"Noto Kufi Arabic"', 'sans-serif'],
+        display: ['"Bricolage Grotesque"', '"Noto Kufi Arabic"', 'sans-serif'],
+        arabic: ['"Noto Kufi Arabic"', 'sans-serif'],
+        serif: ['"Instrument Serif"', '"Noto Kufi Arabic"', 'serif'],
       },
       animation: {
         'fade-in-up': 'fadeInUp 0.8s ease-out forwards',

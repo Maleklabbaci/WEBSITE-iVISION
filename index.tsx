@@ -1,6 +1,8 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './styles.css';
+import './design-system.css';
+import './blue-crystal-overrides.css';
 import App from './App';
 
 const rootElement = document.getElementById('root');
