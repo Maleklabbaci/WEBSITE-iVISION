@@ -336,7 +336,7 @@ const App: React.FC<{ homeSections?: React.ComponentType<HomeSectionsProps> }> =
       title: 'iVISION Agency | Agence digitale & marketing en Algérie',
       fullTitle: true,
       description: 'iVISION accompagne les entreprises en Algérie : stratégie digitale, campagnes Meta et Google, création de contenu, réseaux sociaux et sites web.',
-      ogImage: 'https://ivision.agency/images/ivision-hero-analytics.webp',
+      ogImage: 'https://ivision.agency/images/ivision-open-graph.jpg',
       canonical: 'https://ivision.agency/',
     });
   }, [currentView]);
