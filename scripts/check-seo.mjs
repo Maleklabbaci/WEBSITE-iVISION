@@ -28,6 +28,11 @@ assert.ok(homepage.includes('<meta property="og:image:height" content="630" />')
 assert.ok(homepage.includes('<meta property="og:image:type" content="image/jpeg" />'));
 assert.ok(homepage.includes(`<meta name="twitter:image" content="${openGraphImageUrl}" />`), 'La carte Twitter doit utiliser la nouvelle image Open Graph.');
 assert.ok(homepage.includes('<meta property="og:image:alt" content="iVISION Agency : Votre activité. Plus visible. Contenu, publicité et automatisation pour votre entreprise." />'));
+const faviconPath = path.join(dist, 'favicon-ivision-512.png');
+assert.ok(existsSync(faviconPath), 'Le nouveau favicon iVISION doit être copié dans le build.');
+assert.ok(statSync(faviconPath).size <= 20 * 1024, 'Le favicon doit rester léger.');
+assert.ok(homepage.includes('<link rel="icon" type="image/png" sizes="512x512" href="/favicon-ivision-512.png" />'));
+assert.ok(!homepage.includes('/favicon.svg'), 'L’accueil ne doit plus pointer vers l’ancien favicon SVG.');
 
 assert.match(homepage, /<div id="root"><div[^>]+>/, 'Accueil non pré-rendu dans le build.');
 assert.equal([...homepage.matchAll(/<h1\b/g)].length, 1, 'Un seul H1 sur l’accueil pré-rendu.');
