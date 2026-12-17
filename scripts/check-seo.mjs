@@ -17,6 +17,17 @@ const titles = new Set();
 const descriptions = new Set();
 const oneOfferRoute = 'one-offer.html';
 const oneOfferUrl = `${base}/${oneOfferRoute}`;
+const openGraphImageUrl = `${base}/images/ivision-open-graph.jpg`;
+const openGraphImagePath = path.join(dist, 'images/ivision-open-graph.jpg');
+
+assert.ok(existsSync(openGraphImagePath), 'La nouvelle image Open Graph doit être copiée dans le build.');
+assert.ok(statSync(openGraphImagePath).size <= 200 * 1024, 'L’image Open Graph doit rester légère pour le partage.');
+assert.ok(homepage.includes(`<meta property="og:image" content="${openGraphImageUrl}" />`), 'L’accueil doit utiliser la nouvelle image Open Graph.');
+assert.ok(homepage.includes('<meta property="og:image:width" content="1200" />'));
+assert.ok(homepage.includes('<meta property="og:image:height" content="630" />'));
+assert.ok(homepage.includes('<meta property="og:image:type" content="image/jpeg" />'));
+assert.ok(homepage.includes(`<meta name="twitter:image" content="${openGraphImageUrl}" />`), 'La carte Twitter doit utiliser la nouvelle image Open Graph.');
+assert.ok(homepage.includes('<meta property="og:image:alt" content="iVISION Agency : Votre activité. Plus visible. Contenu, publicité et automatisation pour votre entreprise." />'));
 
 assert.match(homepage, /<div id="root"><div[^>]+>/, 'Accueil non pré-rendu dans le build.');
 assert.equal([...homepage.matchAll(/<h1\b/g)].length, 1, 'Un seul H1 sur l’accueil pré-rendu.');
